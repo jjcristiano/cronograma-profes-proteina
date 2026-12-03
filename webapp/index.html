@@ -703,7 +703,7 @@
               <button class="btn btn-outline" style="padding:5px 10px;min-height:36px;font-size:0.82rem" onclick="convertExistingProfToVendedor()">💼 Pasar a Vendedor</button>
             </div>
           </div>
-          <div class="table-wrap" id="res-vendedores-table"></div>
+          <div class="table-wrap compact-table" id="res-vendedores-table"></div>
         </div>
 
         <h3 style="font-size:1.05rem;margin:20px 0 8px">3. Horas y Costos por Unidad</h3>
@@ -3543,30 +3543,30 @@ function renderResumenMensual() {
         }
 
         const advColor = advObj.net > 0 ? "#166534" : (advObj.net < 0 ? "#991b1b" : "#52525b");
-        const liqBadge = vp.noLiquida
-          ? `<span class="chip" style="background:#fee2e2;color:#991b1b;font-size:0.74rem">🚫 No sumar</span>`
-          : `<span style="font-size:0.78rem;font-weight:700;color:#166534">Sí liquida</span>`;
+        const noSumarTag = vp.noLiquida
+          ? `<div style="margin-top:2px"><span class="chip" style="background:#fee2e2;color:#991b1b;font-size:0.7rem">🚫 No sumar</span></div>`
+          : "";
 
         vendRowsHtml += `
           <tr style="${vp.noLiquida ? 'opacity:0.72;background:#fafafa' : ''}">
-            <td>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+            <td class="sticky-col" style="${vp.noLiquida ? 'background:#fafafa !important' : ''}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap">
                 ${renderChip(vp.name)}
-                <button class="btn btn-outline no-print" style="padding:2px 8px;min-height:28px;font-size:0.72rem" title="Volver a modalidad por hora" onclick="toggleProfVendedorByName('${safeNameJs}')">⏱️ A Hora</button>
+                <button class="btn btn-outline no-print" style="padding:2px 6px;min-height:26px;font-size:0.7rem" title="Volver a modalidad por hora" onclick="toggleProfVendedorByName('${safeNameJs}')">⏱️ Hora</button>
               </div>
+              ${noSumarTag}
             </td>
-            <td class="center">${liqBadge}</td>
             <td class="num">
               <input type="number" value="${vc.ventas || ''}" placeholder="Ej: 10000000" step="10000" min="0"
-                style="width:135px;min-height:36px;padding:4px 8px;text-align:right;font-weight:700;background:#fff"
+                style="width:110px;min-height:34px;padding:3px 6px;text-align:right;font-weight:700;font-size:0.86rem;background:#fff"
                 oninput="updateVendedorLiveData('${safeNameJs}', 'ventas', this.value, false)"
                 onchange="updateVendedorLiveData('${safeNameJs}', 'ventas', this.value, true)" />
-              <div id="vend-fmt-ventas-${safeId}" style="font-size:0.74rem;color:var(--muted);margin-top:2px">${formatMoney(vc.ventas)}</div>
+              <div id="vend-fmt-ventas-${safeId}" style="font-size:0.72rem;color:var(--muted);margin-top:2px">${formatMoney(vc.ventas)}</div>
             </td>
             <td class="num">
-              <div style="display:flex;align-items:center;justify-content:flex-end;gap:4px">
+              <div style="display:flex;align-items:center;justify-content:flex-end;gap:3px">
                 <input type="number" value="${vc.porcentaje || ''}" placeholder="%" step="0.1" min="0"
-                  style="width:75px;min-height:36px;padding:4px 6px;text-align:right;font-weight:700;background:#fff"
+                  style="width:58px;min-height:34px;padding:3px 5px;text-align:right;font-weight:700;font-size:0.86rem;background:#fff"
                   oninput="updateVendedorLiveData('${safeNameJs}', 'porcentaje', this.value, false)"
                   onchange="updateVendedorLiveData('${safeNameJs}', 'porcentaje', this.value, true)" />
                 <strong>%</strong>
@@ -3574,24 +3574,24 @@ function renderResumenMensual() {
             </td>
             <td class="num" style="font-weight:700;color:#1e3a8a" id="vend-comision-${safeId}">${formatMoney(vc.comision)}</td>
             <td class="num">
-              <input type="number" value="${vc.sueldoFijo || ''}" placeholder="Sueldo fijo ($)" step="5000" min="0"
-                style="width:125px;min-height:36px;padding:4px 8px;text-align:right;font-weight:700;background:#fff"
+              <input type="number" value="${vc.sueldoFijo || ''}" placeholder="Fijo ($)" step="5000" min="0"
+                style="width:100px;min-height:34px;padding:3px 6px;text-align:right;font-weight:700;font-size:0.86rem;background:#fff"
                 oninput="updateVendedorLiveData('${safeNameJs}', 'sueldoFijo', this.value, false)"
                 onchange="updateVendedorLiveData('${safeNameJs}', 'sueldoFijo', this.value, true)" />
-              <div id="vend-fmt-fijo-${safeId}" style="font-size:0.74rem;color:var(--muted);margin-top:2px">${formatMoney(vc.sueldoFijo)}</div>
+              <div id="vend-fmt-fijo-${safeId}" style="font-size:0.72rem;color:var(--muted);margin-top:2px">${formatMoney(vc.sueldoFijo)}</div>
             </td>
-            <td class="num" style="background:#f8fafc;font-weight:800;font-size:0.96rem" id="vend-exacto-${safeId}">${formatMoney(vc.totalExacto)}</td>
+            <td class="num" style="background:#f8fafc;font-weight:800" id="vend-exacto-${safeId}">${formatMoney(vc.totalExacto)}</td>
             <td class="num" style="background:#fefce8;border-left:2px solid #eab308;border-right:2px solid #eab308">
-              <div style="display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:wrap">
+              <div style="display:flex;align-items:center;justify-content:flex-end;gap:3px">
                 <input type="number" value="${vc.hasRedondeo ? vc.totalRedondeado : ''}" placeholder="${Math.round(vc.totalExacto)}" step="10000" min="0"
-                  style="width:130px;min-height:36px;padding:4px 8px;text-align:right;font-weight:800;background:#fff;border-color:#ca8a04"
+                  style="width:102px;min-height:34px;padding:3px 6px;text-align:right;font-weight:800;font-size:0.86rem;background:#fff;border-color:#ca8a04"
                   oninput="updateVendedorLiveData('${safeNameJs}', 'redondeado', this.value, false)"
                   onchange="updateVendedorLiveData('${safeNameJs}', 'redondeado', this.value, true)" />
-                <button class="btn btn-outline no-print" style="padding:3px 7px;min-height:30px;font-size:0.72rem;background:#fef08a" title="Redondear automáticamente" onclick="autoRoundVendedor('${safeNameJs}')">≈ Redondear</button>
-                ${vc.hasRedondeo ? `<button class="btn btn-outline no-print" style="padding:3px 6px;min-height:30px;font-size:0.72rem" title="Usar total exacto sin redondeo" onclick="clearRoundVendedor('${safeNameJs}')">✕</button>` : ''}
+                <button class="btn btn-outline no-print" style="padding:2px 6px;min-height:28px;font-size:0.72rem;background:#fef08a" title="Redondear automáticamente" onclick="autoRoundVendedor('${safeNameJs}')">≈</button>
+                ${vc.hasRedondeo ? `<button class="btn btn-outline no-print" style="padding:2px 5px;min-height:28px;font-size:0.72rem" title="Usar total exacto sin redondeo" onclick="clearRoundVendedor('${safeNameJs}')">✕</button>` : ''}
               </div>
-              <div id="vend-fmt-red-${safeId}" style="font-size:0.74rem;font-weight:700;color:#854d0e;margin-top:2px">
-                ${vc.hasRedondeo ? `Redondeado a ${formatMoney(vc.totalRedondeado)}` : `Sin redondear (usa ${formatMoney(vc.totalExacto)})`}
+              <div id="vend-fmt-red-${safeId}" style="font-size:0.7rem;font-weight:700;color:#854d0e;margin-top:2px">
+                ${vc.hasRedondeo ? `Red.: ${formatMoney(vc.totalRedondeado)}` : `Sin red.`}
               </div>
             </td>
             <td class="num" style="font-weight:800;color:${advColor}">${vp.noLiquida ? '$0' : formatSignedMoney(advObj.net)}</td>
@@ -3606,24 +3606,23 @@ function renderResumenMensual() {
         <table>
           <thead>
             <tr>
-              <th>Vendedor</th>
-              <th>¿Liquida?</th>
-              <th>Cantidad Vendida ($)</th>
-              <th>% de Venta</th>
-              <th>Comisión ($)</th>
-              <th>Sueldo Fijo ($)</th>
-              <th>Total Calculado ($)</th>
-              <th style="background:#854d0e;color:#fef08a">Total Redondeado ($)</th>
-              <th>Adelanto (+/-)</th>
-              <th>Total a Pagar ($)</th>
-              <th>Pagado a Cuenta ($)</th>
-              <th>Saldo Restante ($)</th>
+              <th class="sticky-col">Vendedor</th>
+              <th>Ventas ($)</th>
+              <th>%<br>Venta</th>
+              <th>Comisión<br>($)</th>
+              <th>Sueldo<br>Fijo ($)</th>
+              <th>Total<br>Calc. ($)</th>
+              <th style="background:#854d0e;color:#fef08a">Total<br>Redond. ($)</th>
+              <th>Adelanto<br>(+/-)</th>
+              <th>Total a<br>Pagar ($)</th>
+              <th>Pagado a<br>Cuenta ($)</th>
+              <th>Saldo<br>Restante ($)</th>
             </tr>
           </thead>
           <tbody>${vendRowsHtml}</tbody>
           <tfoot>
             <tr class="tot-row">
-              <td colspan="2">TOTAL VENDEDORES (${vendedoresProfs.length})</td>
+              <td class="sticky-col">TOTAL (${vendedoresProfs.length})</td>
               <td class="num">${formatMoney(totVendVentas)}</td>
               <td class="center">—</td>
               <td class="num">${formatMoney(totVendComision)}</td>
