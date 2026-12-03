@@ -273,13 +273,16 @@
       text-align: center;
       white-space: nowrap;
     }
-    /* Fijar primera columna de HORARIO para navegar cómodo en celular */
+    /* Fijar primera columna para navegar cómodo sin perder el nombre */
     .sticky-col {
       position: sticky;
       left: 0;
       z-index: 2;
-      background: #f4f4f5 !important;
+      background: #ffffff !important;
       border-right: 2px solid var(--black) !important;
+    }
+    .sched-table .sticky-col {
+      background: #f4f4f5 !important;
     }
     th.sticky-col {
       background: var(--charcoal) !important;
@@ -290,6 +293,25 @@
       font-weight: 800;
       border-top: 3px solid var(--black);
       font-size: 0.96rem;
+    }
+    tr.tot-row td.sticky-col {
+      background: var(--yellow-soft) !important;
+    }
+    .compact-table table { font-size: 0.84rem; }
+    .compact-table th {
+      white-space: normal;
+      line-height: 1.2;
+      font-size: 0.76rem;
+      padding: 7px 6px;
+    }
+    .compact-table td {
+      padding: 6px 7px;
+      white-space: nowrap;
+    }
+    .compact-table .chip {
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      margin: 1px;
     }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .center { text-align: center; }
@@ -664,7 +686,7 @@
         <div class="kpi-grid" id="res-mensual-kpis"></div>
 
         <h3 id="res-table-title" style="font-size:1.05rem;margin:14px 0 8px">1. Liquidación por Profesor (Por Hora)</h3>
-        <div class="table-wrap" id="res-mensual-table"></div>
+        <div class="table-wrap compact-table" id="res-mensual-table"></div>
 
         <!-- 2. LIQUIDACIÓN DE VENDEDORES (% DE VENTA + SUELDO FIJO + REDONDEO — SIN CONTEO DE HORAS) -->
         <div id="res-vendedores-section" style="margin-top:22px;padding-top:16px;border-top:2px dashed #cbd5e1">
@@ -2998,7 +3020,7 @@ function renderSchedule() {
   });
 
   document.getElementById("schedule-container").innerHTML = `
-    <table>
+    <table class="sched-table">
       <thead><tr>${thDays}</tr></thead>
       <tbody>${bodyRows}</tbody>
     </table>
@@ -3419,34 +3441,32 @@ function renderResumenMensual() {
 
     const advColor = advObj.net > 0 ? "#166534" : (advObj.net < 0 ? "#991b1b" : "#52525b");
     const pacMiniDetail = pacObj.count > 0
-      ? `<div style="font-size:0.75rem;color:#14532d;margin-top:2px">${pacObj.list.map((it, idx) => `#${idx+1}: ${formatMoney(it.monto)}`).join(" · ")}</div>`
+      ? `<div style="font-size:0.72rem;color:#14532d;margin-top:2px">${pacObj.count} ${pacObj.count === 1 ? 'pago' : 'pagos'}: ${pacObj.list.map((it, idx) => `#${idx+1} ${formatMoney(it.monto)}`).join(" · ")}</div>`
       : "";
 
     const customRateTag = p.customRate > 0
-      ? `<div style="margin-top:3px"><span class="chip" style="background:#fef08a;color:#854d0e;font-size:0.72rem">⭐ Hora Esp.: ${formatMoney(p.customRate)}/h</span></div>`
+      ? `<div style="margin-top:2px"><span class="chip" style="background:#fef08a;color:#854d0e;font-size:0.7rem">⭐ ${formatMoney(p.customRate)}/h</span></div>`
+      : "";
+
+    const noSumarTag = p.noLiquida
+      ? `<div style="margin-top:2px"><span class="chip" style="background:#fee2e2;color:#991b1b;font-size:0.7rem">🚫 No sumar</span></div>`
       : "";
 
     const catBadge = (p.category === "Proteína Box"
-      ? `<span class="chip" style="background:#d1fae5;color:#065f46;font-size:0.74rem">🥊 Box</span>`
-      : `<span class="chip" style="background:#f4f4f5;color:#18181b;font-size:0.74rem">🏋️ Gym</span>`) + customRateTag;
-
-    const liqStatusHtml = p.noLiquida
-      ? `<span class="chip" style="background:#fee2e2;color:#991b1b;font-size:0.74rem">🚫 No sumar</span>`
-      : `<span style="font-size:0.78rem;font-weight:700;color:#166534">Sí liquida</span>`;
+      ? `<span class="chip" style="background:#d1fae5;color:#065f46;font-size:0.72rem">🥊 Box</span>`
+      : `<span class="chip" style="background:#f4f4f5;color:#18181b;font-size:0.72rem">🏋️ Gym</span>`) + customRateTag + noSumarTag;
 
     rowsHtml += `<tr style="${p.noLiquida ? 'opacity:0.72;background:#fafafa' : ''}">
-      <td>${renderChip(p.name)}</td>
+      <td class="sticky-col" style="${p.noLiquida ? 'background:#fafafa !important' : ''}">${renderChip(p.name)}</td>
       <td class="center">${catBadge}</td>
-      <td class="center">${liqStatusHtml}</td>
-      <td class="num">${gHs.toFixed(1)} hs</td>
-      <td class="num">${bHs.toFixed(1)} hs</td>
+      <td class="num">${gHs.toFixed(1)}</td>
+      <td class="num">${bHs.toFixed(1)}</td>
       <td class="num">${nHs.toFixed(1)}</td>
       <td class="num">${dHs.toFixed(1)}</td>
       <td class="num"><strong>${tHs.toFixed(1)}</strong></td>
-      <td class="num">${p.noLiquida ? '<span style="color:var(--muted)">$0 (No sumar)</span>' : formatMoney(subHoras)}</td>
+      <td class="num">${p.noLiquida ? '<span style="color:var(--muted)">$0</span>' : formatMoney(subHoras)}</td>
       <td class="num" style="font-weight:800;color:${advColor}">${p.noLiquida ? '$0' : formatSignedMoney(advObj.net)}</td>
       <td class="num" style="background:${p.noLiquida ? '#f4f4f5' : 'var(--yellow-soft)'}"><strong>${formatMoney(impTot)}</strong></td>
-      <td class="center"><strong>${pacObj.count}</strong></td>
       <td class="num" style="color:#15803d;font-weight:800">${formatMoney(pacObj.totalPaid)}${pacMiniDetail}</td>
       <td class="num" style="background:${restante > 0 ? '#fef2f2' : '#f0fdf4'};color:${restante > 0 ? '#991b1b' : '#166534'};font-weight:800">${formatMoney(restante)}</td>
     </tr>`;
@@ -3455,25 +3475,32 @@ function renderResumenMensual() {
   document.getElementById("res-mensual-table").innerHTML = `
     <table>
       <thead><tr>
-        <th>Profesor</th><th>Categoría / Valor Hora</th><th>¿Liquida?</th><th>1. Proteína Gym (${formatMoney(calc.rateGym)}/h)</th><th>2. Proteína Box (${formatMoney(calc.rateBox)}/h)</th>
-        <th>Hs Norm</th><th>Hs Dobles (×2)</th><th>Total Hs</th>
-        <th>Subtotal Horas ($)</th><th>Adelanto (+/-)</th><th>Total a Pagar ($)</th>
-        <th>Cant. Pagos</th><th>Pagado a Cuenta ($)</th><th>Saldo Restante ($)</th>
+        <th class="sticky-col">Profesor</th>
+        <th>Cat.</th>
+        <th>Gym<br>(${formatMoney(calc.rateGym)}/h)</th>
+        <th>Box<br>(${formatMoney(calc.rateBox)}/h)</th>
+        <th>Hs<br>Norm</th>
+        <th>Hs<br>Dobles</th>
+        <th>Total<br>Hs</th>
+        <th>Subtotal<br>Horas ($)</th>
+        <th>Adelanto<br>(+/-)</th>
+        <th>Total a<br>Pagar ($)</th>
+        <th>Pagado a<br>Cuenta ($)</th>
+        <th>Saldo<br>Restante ($)</th>
       </tr></thead>
       <tbody>${rowsHtml}</tbody>
       <tfoot><tr class="tot-row">
-        <td>TOTAL PROFES POR HORA</td>
-        <td class="center" colspan="2">${workedCount} profes liquidables</td>
-        <td class="num">${totGym.toFixed(1)} hs</td>
-        <td class="num">${totBox.toFixed(1)} hs</td>
+        <td class="sticky-col">TOTAL (${workedCount})</td>
+        <td class="center">—</td>
+        <td class="num">${totGym.toFixed(1)}</td>
+        <td class="num">${totBox.toFixed(1)}</td>
         <td class="num">${totNorm.toFixed(1)}</td>
         <td class="num">${totDob.toFixed(1)}</td>
         <td class="num">${(totNorm+totDob).toFixed(1)}</td>
         <td class="num">${formatMoney(totSub)}</td>
         <td class="num">${formatSignedMoney(totAdv)}</td>
         <td class="num">${formatMoney(totPay)}</td>
-        <td class="center">${totPacCount}</td>
-        <td class="num">${formatMoney(totPacPaid)}</td>
+        <td class="num">${formatMoney(totPacPaid)}${totPacCount > 0 ? ` <span style="font-size:0.74rem;font-weight:700">(${totPacCount})</span>` : ''}</td>
         <td class="num">${formatMoney(totRestante)}</td>
       </tr></tfoot>
     </table>
