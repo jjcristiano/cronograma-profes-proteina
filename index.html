@@ -348,6 +348,30 @@
       font-size: 0.78rem;
       margin: 1px;
     }
+    .fit-table {
+      overflow-x: visible;
+    }
+    .fit-table table {
+      width: 100%;
+      font-size: 0.82rem;
+    }
+    .fit-table th {
+      white-space: normal;
+      line-height: 1.2;
+      font-size: 0.76rem;
+      padding: 7px 6px;
+    }
+    .fit-table td {
+      padding: 6px 6px;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .fit-table .chip {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      margin: 1px;
+      white-space: normal;
+    }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .center { text-align: center; }
 
@@ -836,10 +860,10 @@
 
       <div id="pac-capture-area" style="background:#fff;padding:8px;border-radius:10px">
         <h3 style="font-size:1.05rem;margin-bottom:10px">1. Resumen de Pagos a Cuenta y Saldo Pendiente por Profesor (<span id="pac-summary-month-lbl"></span>)</h3>
-        <div class="table-wrap" id="pac-summary-table" style="margin-bottom:22px"></div>
+        <div class="table-wrap fit-table" id="pac-summary-table" style="margin-bottom:22px"></div>
 
         <h3 style="font-size:1.05rem;margin-bottom:10px">2. Detalle de Cada Pago Registrado en <span id="pac-history-month-lbl"></span></h3>
-        <div class="table-wrap" id="pac-history-table"></div>
+        <div class="table-wrap fit-table" id="pac-history-table"></div>
       </div>
     </div>
   </section>
@@ -903,12 +927,20 @@
     <div class="card">
       <div class="card-hdr">
         <h2>Resumen Anual</h2>
+        <div class="toolbar no-print" style="margin-bottom:0">
+          <label><strong>Año (Enero a Diciembre):</strong>
+            <select id="anual-year-select" onchange="renderResumenAnual()">
+              <option value="2026" selected>2026 (Enero a Diciembre)</option>
+              <option value="2027">2027 (Enero a Diciembre)</option>
+            </select>
+          </label>
+        </div>
       </div>
       <div class="kpi-grid" id="anual-kpis"></div>
-      <h3 style="font-size:1.05rem;margin:12px 0 8px">1. Acumulado por Profesor</h3>
-      <div class="table-wrap" id="anual-prof-table"></div>
+      <h3 style="font-size:1.05rem;margin:12px 0 8px">1. Acumulado por Profesor (<span id="anual-year-lbl">2026</span>)</h3>
+      <div class="table-wrap compact-table" id="anual-prof-table"></div>
 
-      <h3 style="font-size:1.05rem;margin:20px 0 8px">2. Acumulado por Unidad</h3>
+      <h3 style="font-size:1.05rem;margin:20px 0 8px">2. Acumulado por Unidad (<span id="anual-unit-year-lbl">2026</span>)</h3>
       <div class="table-wrap" id="anual-unit-table"></div>
     </div>
   </section>
@@ -1747,11 +1779,11 @@ function renderPagosACuenta() {
       <thead>
         <tr>
           <th>Profesor</th>
-          <th>Total Sueldo a Pagar ($)</th>
-          <th>Cantidad de Pagos</th>
-          <th>Valor de Cada Pago Realizado</th>
-          <th>Total Pagado a Cuenta ($)</th>
-          <th>Saldo Restante a Pagar ($)</th>
+          <th>Total Sueldo ($)</th>
+          <th>Cant. Pagos</th>
+          <th>Detalle de Pagos</th>
+          <th>Pagado a Cuenta ($)</th>
+          <th>Saldo Restante ($)</th>
           <th>Estado</th>
         </tr>
       </thead>
@@ -4220,10 +4252,30 @@ function renderReportesPorUnidad() {
 }
 
 function renderResumenAnual() {
-  const allCalcs = MONTHS.map(m => calculateMonthData(m.name, 1, m.days));
-  const profAcc = {};
-  profesores.forEach(p => {
-    profAcc[p.name] = { name: p.name, status: p.status, noLiquida: Boolean(p.noLiquida), isVendedor: Boolean(p.isVendedor), norm: 0, dob: 0, pay: 0, perMonth: [] };
+  const yearSel = document.getElementById("anual-year-select");
+  const selectedYear = yearSel ? parseInt(yearSel.value, 10) : 2026;
+
+  const yearLbl1 = document.getElementById("anual-year-lbl");
+  const yearLbl2 = document.getElementById("anual-unit-year-lbl");
+  if (yearLbl1) yearLbl1.textContent = selectedYear;
+  if (yearLbl2) yearLbl2.textContent = selectedYear;
+
+  const MONTHS_ES = [
+    "ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO",
+    "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"
+  ];
+
+  // Construir los 12 meses (Enero a Diciembre) del año seleccionado
+  const yearSlots = MONTHS_ES.map((mEs, idx) => {
+    const mNum = idx + 1;
+    const mObj = MONTHS.find(m => m.year === selectedYear && m.month === mNum) || null;
+    const calc = mObj ? calculateMonthData(mObj.name, 1, mObj.days) : null;
+    return {
+      label: `${mEs} ${selectedYear}`,
+      shortLabel: `${mEs.slice(0, 3)} ${String(selectedYear).slice(2)}`,
+      mObj,
+      calc
+    };
   });
 
   const unitAcc = {
@@ -4231,58 +4283,141 @@ function renderResumenAnual() {
     "Proteína Box": { norm: 0, dob: 0, cost: 0 }
   };
 
-  allCalcs.forEach(c => {
-    profesores.forEach(p => {
-      const bp = c.byProf[p.name] || { gymNorm:0, gymDob:0, boxNorm:0, boxDob:0, subHoras:0 };
-      const n = bp.gymNorm + bp.boxNorm;
-      const d = bp.gymDob + bp.boxDob;
-      const pay = bp.subHoras;
-      profAcc[p.name].norm += n;
-      profAcc[p.name].dob += d;
-      profAcc[p.name].pay += pay;
-      profAcc[p.name].perMonth.push(n + d);
-    });
+  let topProf = { name: "-", hs: 0 };
+  let totAnualNorm = 0, totAnualDob = 0, totAnualPay = 0;
+
+  const monthTotals = yearSlots.map(() => ({ hs: 0, pay: 0 }));
+
+  const profTotalsHours = {};
+  profesores.forEach(p => { profTotalsHours[p.name] = 0; });
+
+  yearSlots.forEach((slot, mIdx) => {
+    if (!slot.calc) return;
+    const c = slot.calc;
     UNITS.forEach(u => {
       const uObj = c.byUnit[u];
       unitAcc[u].norm += uObj.norm;
       unitAcc[u].dob += uObj.dob;
       unitAcc[u].cost += uObj.costTotal;
+      totAnualNorm += uObj.norm;
+      totAnualDob += uObj.dob;
+      totAnualPay += uObj.costTotal;
+    });
+    profesores.forEach(p => {
+      const bp = c.byProf[p.name];
+      if (!bp) return;
+      const hs = bp.gymNorm + bp.gymDob + bp.boxNorm + bp.boxDob;
+      if (!bp.isVendedor) {
+        profTotalsHours[p.name] += hs;
+      }
+      if (!bp.noLiquida) {
+        if (!bp.isVendedor) monthTotals[mIdx].hs += hs;
+        monthTotals[mIdx].pay += bp.subHoras;
+        if (bp.isVendedor) totAnualPay += bp.subHoras;
+      }
     });
   });
 
-  let topProf = { name: "-", hs: 0 };
-  let totAnualNorm = 0, totAnualDob = 0, totAnualPay = 0;
+  profesores.forEach(p => {
+    if (!p.noLiquida && !p.isVendedor && profTotalsHours[p.name] > topProf.hs) {
+      topProf = { name: p.name, hs: profTotalsHours[p.name] };
+    }
+  });
 
   let pRows = "";
-  Object.values(profAcc).forEach(pa => {
-    const ths = pa.norm + pa.dob;
-    if (!pa.noLiquida) {
-      if (ths > topProf.hs) topProf = { name: pa.name, hs: ths };
-      totAnualNorm += pa.norm; totAnualDob += pa.dob; totAnualPay += pa.pay;
-    }
-    const mCells = pa.perMonth.map(v => `<td class="num">${pa.isVendedor ? 'Vend.' : (v > 0 ? v.toFixed(1) : '-')}</td>`).join("");
-    const noLiqTag = pa.noLiquida ? ` <span class="chip" style="background:#fee2e2;color:#991b1b;font-size:0.7rem">🚫 No sumar</span>` : "";
-    pRows += `<tr style="${pa.noLiquida ? 'opacity:0.72;background:#fafafa' : ''}">
-      <td>${renderChip(pa.name)}${noLiqTag}</td>
-      <td class="num">${pa.isVendedor ? '-' : pa.norm.toFixed(1)}</td>
-      <td class="num">${pa.isVendedor ? '-' : pa.dob.toFixed(1)}</td>
-      <td class="num"><strong>${pa.isVendedor ? 'Vendedor' : ths.toFixed(1)}</strong></td>
-      <td class="num" style="background:${pa.noLiquida ? '#f4f4f5' : 'var(--yellow-soft)'}"><strong>${formatMoney(pa.pay)}</strong></td>
-      ${mCells}
+  profesores.forEach(p => {
+    const noLiqTag = p.noLiquida ? ` <span class="chip" style="background:#fee2e2;color:#991b1b;font-size:0.68rem">🚫 No sumar</span>` : "";
+
+    const monthCells = yearSlots.map(slot => {
+      if (!slot.calc) {
+        return `<td class="center" style="border-left:2px solid #cbd5e1;color:#a1a1aa">-</td><td class="center" style="color:#a1a1aa">-</td><td class="center" style="color:#a1a1aa">-</td>`;
+      }
+      const c = slot.calc;
+      const bp = c.byProf[p.name] || { gymNorm:0, gymDob:0, boxNorm:0, boxDob:0, subHoras:0, customRate: p.customRate, noLiquida: p.noLiquida, isVendedor: p.isVendedor };
+
+      if (p.isVendedor) {
+        const payStr = p.noLiquida ? "$0" : formatMoney(bp.subHoras);
+        return `
+          <td class="center" style="border-left:2px solid #cbd5e1;font-size:0.76rem;color:#854d0e">Vend.</td>
+          <td class="center" style="font-size:0.76rem;color:#854d0e">% + Fijo</td>
+          <td class="num" style="font-weight:700;background:${p.noLiquida ? '#f4f4f5' : '#fefce8'}">${payStr}</td>
+        `;
+      }
+
+      const gHs = bp.gymNorm + bp.gymDob;
+      const bHs = bp.boxNorm + bp.boxDob;
+      const tHs = gHs + bHs;
+
+      if (tHs === 0) {
+        return `<td class="center" style="border-left:2px solid #cbd5e1;color:#a1a1aa">-</td><td class="center" style="color:#a1a1aa">-</td><td class="center" style="color:#a1a1aa">-</td>`;
+      }
+
+      let rateStr = formatMoney(c.rateGym);
+      if (bp.customRate && bp.customRate > 0) {
+        rateStr = formatMoney(bp.customRate);
+      } else if (gHs > 0 && bHs > 0 && c.rateGym !== c.rateBox) {
+        rateStr = `${formatMoney(c.rateGym)}/${formatMoney(c.rateBox)}`;
+      } else if (bHs > 0) {
+        rateStr = formatMoney(c.rateBox);
+      }
+
+      const payStr = p.noLiquida ? "$0" : formatMoney(bp.subHoras);
+      return `
+        <td class="num" style="border-left:2px solid #cbd5e1;font-weight:700">${tHs.toFixed(1)}</td>
+        <td class="num" style="color:var(--muted)">${rateStr}</td>
+        <td class="num" style="font-weight:800;background:${p.noLiquida ? '#f4f4f5' : '#fefce8'}">${payStr}</td>
+      `;
+    }).join("");
+
+    pRows += `<tr style="${p.noLiquida ? 'opacity:0.72;background:#fafafa' : ''}">
+      <td class="sticky-col" style="${p.noLiquida ? 'background:#fafafa !important' : ''}">${renderChip(p.name)}${noLiqTag}</td>
+      ${monthCells}
     </tr>`;
   });
 
   document.getElementById("anual-kpis").innerHTML = `
-    <div class="kpi-card"><div class="lbl">Total Acumulado Liquidable</div><div class="val" style="color:#15803d">${formatMoney(totAnualPay)}</div><div class="sub">Oct 2026 – Dic 2027</div></div>
-    <div class="kpi-card"><div class="lbl">Total Horas Liquidables</div><div class="val">${(totAnualNorm+totAnualDob).toFixed(1)} hs</div><div class="sub">${totAnualNorm.toFixed(1)}h Norm · ${totAnualDob.toFixed(1)}h Dobles</div></div>
-    <div class="kpi-card"><div class="lbl">Mayor Carga Horaria</div><div class="val">${topProf.name}</div><div class="sub">${topProf.hs.toFixed(1)} horas</div></div>
+    <div class="kpi-card"><div class="lbl">Total Acumulado Liquidable (${selectedYear})</div><div class="val" style="color:#15803d">${formatMoney(totAnualPay)}</div><div class="sub">Enero a Diciembre ${selectedYear}</div></div>
+    <div class="kpi-card"><div class="lbl">Total Horas Liquidables (${selectedYear})</div><div class="val">${(totAnualNorm+totAnualDob).toFixed(1)} hs</div><div class="sub">${totAnualNorm.toFixed(1)}h Norm · ${totAnualDob.toFixed(1)}h Dobles</div></div>
+    <div class="kpi-card"><div class="lbl">Mayor Carga Horaria (${selectedYear})</div><div class="val">${topProf.name}</div><div class="sub">${topProf.hs.toFixed(1)} horas</div></div>
   `;
 
-  const mHeaders = MONTHS.map(m => `<th>${m.name.slice(0,3)} ${String(m.year).slice(2)}</th>`).join("");
+  const mTopHeaders = yearSlots.map(slot =>
+    `<th colspan="3" style="border-left:2px solid #eab308">${slot.label}</th>`
+  ).join("");
+
+  const mSubHeaders = yearSlots.map(() =>
+    `<th style="border-left:2px solid #eab308">Cant. Hs</th><th>Valor Hora</th><th>Total ($)</th>`
+  ).join("");
+
+  const tfootCells = yearSlots.map((slot, mIdx) => {
+    if (!slot.calc) {
+      return `<td class="center" style="border-left:2px solid #cbd5e1">-</td><td class="center">-</td><td class="center">-</td>`;
+    }
+    return `
+      <td class="num" style="border-left:2px solid #cbd5e1">${monthTotals[mIdx].hs.toFixed(1)}</td>
+      <td class="center">—</td>
+      <td class="num">${formatMoney(monthTotals[mIdx].pay)}</td>
+    `;
+  }).join("");
+
   document.getElementById("anual-prof-table").innerHTML = `
     <table>
-      <thead><tr><th>Profesor / Vendedor</th><th>Hs Normales</th><th>Hs Dobles</th><th>Total Horas</th><th>Total Cobrado ($)</th>${mHeaders}</tr></thead>
+      <thead>
+        <tr>
+          <th rowspan="2" class="sticky-col">Profesor / Vendedor</th>
+          ${mTopHeaders}
+        </tr>
+        <tr>
+          ${mSubHeaders}
+        </tr>
+      </thead>
       <tbody>${pRows}</tbody>
+      <tfoot>
+        <tr class="tot-row">
+          <td class="sticky-col">TOTAL (${selectedYear})</td>
+          ${tfootCells}
+        </tr>
+      </tfoot>
     </table>
   `;
 
