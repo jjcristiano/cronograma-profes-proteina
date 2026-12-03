@@ -124,6 +124,41 @@
       border-bottom-color: #ca8a04;
     }
 
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0 12px;
+      border-bottom: 3px solid var(--black);
+      padding-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .subtab-btn {
+      flex: 1 1 200px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #f4f4f5;
+      color: var(--black);
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .subtab-btn:hover {
+      background: var(--yellow-soft);
+      border-color: var(--yellow-border);
+    }
+    .subtab-btn.active {
+      background: var(--yellow);
+      color: var(--black);
+      border-color: var(--black);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
     main { max-width: 1600px; margin: 0 auto; padding: 18px; }
     .view { display: none; }
     .view.active { display: block; }
@@ -685,25 +720,35 @@
       <div id="general-liq-capture-area" style="background:#fff;padding:8px;border-radius:10px">
         <div class="kpi-grid" id="res-mensual-kpis"></div>
 
-        <h3 id="res-table-title" style="font-size:1.05rem;margin:14px 0 8px">1. Liquidación por Profesor (Por Hora)</h3>
-        <div class="table-wrap compact-table" id="res-mensual-table"></div>
+        <!-- SUB-PESTAÑAS: PROFESORES (IZQUIERDA) Y VENDEDORES (DERECHA) -->
+        <div class="subtabs no-print" role="tablist">
+          <button type="button" id="subtab-btn-profesores" class="subtab-btn active" onclick="switchLiqSubTab('profesores')">🏋️ PROFESORES</button>
+          <button type="button" id="subtab-btn-vendedores" class="subtab-btn" onclick="switchLiqSubTab('vendedores')">💼 VENDEDORES</button>
+        </div>
+
+        <div id="liq-panel-profesores">
+          <h3 id="res-table-title" style="font-size:1.05rem;margin:10px 0 8px">1. Liquidación por Profesor (Por Hora)</h3>
+          <div class="table-wrap compact-table" id="res-mensual-table"></div>
+        </div>
 
         <!-- 2. LIQUIDACIÓN DE VENDEDORES (% DE VENTA + SUELDO FIJO + REDONDEO — SIN CONTEO DE HORAS) -->
-        <div id="res-vendedores-section" style="margin-top:22px;padding-top:16px;border-top:2px dashed #cbd5e1">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-            <h3 style="font-size:1.05rem;margin:0">2. 💼 Liquidación de Vendedores (% de Venta + Sueldo Fijo — Sin Conteo de Horas)</h3>
-            <div class="no-print" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fefce8;border:1px solid #eab308;padding:8px 12px;border-radius:8px">
-              <strong style="font-size:0.84rem">➕ Agregar Vendedor:</strong>
-              <input type="text" id="quick-vend-name" placeholder="Nombre vendedor..." style="width:155px;min-height:36px;padding:4px 8px;background:#fff" />
-              <input type="number" id="quick-vend-pct" placeholder="% Venta (Ej: 5)" step="0.1" min="0" style="width:125px;min-height:36px;padding:4px 8px;background:#fff" />
-              <input type="number" id="quick-vend-fijo" placeholder="Sueldo Fijo ($)" step="1000" min="0" style="width:140px;min-height:36px;padding:4px 8px;background:#fff" />
-              <button class="btn btn-primary" style="padding:5px 12px;min-height:36px;font-size:0.82rem" onclick="addQuickVendedor()">➕ Crear Vendedor</button>
-              <span style="color:#a1a1aa">|</span>
-              <select id="quick-vend-existing" style="min-height:36px;padding:4px 8px;background:#fff"></select>
-              <button class="btn btn-outline" style="padding:5px 10px;min-height:36px;font-size:0.82rem" onclick="convertExistingProfToVendedor()">💼 Pasar a Vendedor</button>
+        <div id="liq-panel-vendedores" style="display:none">
+          <div id="res-vendedores-section" style="margin-top:8px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <h3 style="font-size:1.05rem;margin:0">2. 💼 Liquidación de Vendedores (% de Venta + Sueldo Fijo — Sin Conteo de Horas)</h3>
+              <div class="no-print" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fefce8;border:1px solid #eab308;padding:8px 12px;border-radius:8px">
+                <strong style="font-size:0.84rem">➕ Agregar Vendedor:</strong>
+                <input type="text" id="quick-vend-name" placeholder="Nombre vendedor..." style="width:155px;min-height:36px;padding:4px 8px;background:#fff" />
+                <input type="number" id="quick-vend-pct" placeholder="% Venta (Ej: 5)" step="0.1" min="0" style="width:125px;min-height:36px;padding:4px 8px;background:#fff" />
+                <input type="number" id="quick-vend-fijo" placeholder="Sueldo Fijo ($)" step="1000" min="0" style="width:140px;min-height:36px;padding:4px 8px;background:#fff" />
+                <button class="btn btn-primary" style="padding:5px 12px;min-height:36px;font-size:0.82rem" onclick="addQuickVendedor()">➕ Crear Vendedor</button>
+                <span style="color:#a1a1aa">|</span>
+                <select id="quick-vend-existing" style="min-height:36px;padding:4px 8px;background:#fff"></select>
+                <button class="btn btn-outline" style="padding:5px 10px;min-height:36px;font-size:0.82rem" onclick="convertExistingProfToVendedor()">💼 Pasar a Vendedor</button>
+              </div>
             </div>
+            <div class="table-wrap compact-table" id="res-vendedores-table"></div>
           </div>
-          <div class="table-wrap compact-table" id="res-vendedores-table"></div>
         </div>
 
         <h3 style="font-size:1.05rem;margin:20px 0 8px">3. Horas y Costos por Unidad</h3>
@@ -3373,7 +3418,22 @@ function updateProfDefaultVendedorCfg(idx, field, rawVal) {
 // ============================================================================
 // LIQUIDACIÓN Y REPORTES GENERALES (MENSUAL / SEMANAL / DIARIO + VENDEDORES + ADELANTOS + A CUENTA)
 // ============================================================================
+let activeLiqSubTab = "profesores";
+
+function switchLiqSubTab(subTab) {
+  activeLiqSubTab = subTab === "vendedores" ? "vendedores" : "profesores";
+  const panelProfs = document.getElementById("liq-panel-profesores");
+  const panelVend = document.getElementById("liq-panel-vendedores");
+  const btnProfs = document.getElementById("subtab-btn-profesores");
+  const btnVend = document.getElementById("subtab-btn-vendedores");
+  if (panelProfs) panelProfs.style.display = activeLiqSubTab === "profesores" ? "block" : "none";
+  if (panelVend) panelVend.style.display = activeLiqSubTab === "vendedores" ? "block" : "none";
+  if (btnProfs) btnProfs.classList.toggle("active", activeLiqSubTab === "profesores");
+  if (btnVend) btnVend.classList.toggle("active", activeLiqSubTab === "vendedores");
+}
+
 function renderResumenMensual() {
+  switchLiqSubTab(activeLiqSubTab);
   const m = MONTHS.find(x => x.name === currentMonthName);
   const mode = document.getElementById("res-general-mode").value;
   const subVal = document.getElementById("res-general-sub").value;
