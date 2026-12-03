@@ -159,6 +159,23 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
 
+    .sticky-context-banner {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      background: var(--black);
+      color: var(--yellow);
+      border-bottom: 3px solid var(--yellow);
+      padding: 10px 20px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+    }
+
     main { max-width: 1600px; margin: 0 auto; padding: 18px; }
     .view { display: none; }
     .view.active { display: block; }
@@ -505,6 +522,7 @@
       .toolbar select, .toolbar input { width: 100%; }
       .toolbar button.btn { width: 100%; }
       .prof-picker { grid-template-columns: repeat(2, 1fr); }
+      .sticky-context-banner { font-size: 0.98rem; padding: 8px 12px; }
     }
 
     @media print {
@@ -545,6 +563,8 @@
   <button onclick="showTab('config', this)">⚙️ VALOR HORA Y FERIADOS</button>
   <button onclick="showTab('reemplazos', this)">🔄 REEMPLAZOS</button>
 </nav>
+
+<div id="sticky-context-banner" class="sticky-context-banner">OCTUBRE 2026 - PROTEÍNA GYM · PROTEÍNA BOX</div>
 
 <main>
   <!-- ==================================================================== -->
@@ -1484,6 +1504,13 @@ function updateSyncBadge(isOnline) {
   }
 }
 
+let userManuallySelectedMonth = false;
+
+function selectDefaultOpenMonth() {
+  const openMonth = MONTHS.find(m => m.status !== "LIQUIDADO");
+  currentMonthName = openMonth ? openMonth.name : MONTHS[MONTHS.length - 1].name;
+}
+
 async function syncFromCloud() {
   const modalOpen = document.getElementById("cell-modal").classList.contains("open");
   if (modalOpen) return;
@@ -1495,6 +1522,9 @@ async function syncFromCloud() {
     if (remoteData && remoteData.scheduleData) {
       if (!remoteData.updatedAt || remoteData.updatedAt > lastLoadedTimestamp) {
         applyPayload(remoteData);
+        if (!userManuallySelectedMonth) {
+          selectDefaultOpenMonth();
+        }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(remoteData));
         populateSelects();
         refreshAll();
@@ -2922,6 +2952,7 @@ function applyBulkRange() {
 }
 
 function syncMonthSelect(val) {
+  userManuallySelectedMonth = true;
   currentMonthName = val;
   ["sched-month", "res-month", "ind-month", "rep-month", "pac-month"].forEach(id => {
     const el = document.getElementById(id);
@@ -3102,6 +3133,7 @@ function renderSchedule() {
       <tbody>${bodyRows}</tbody>
     </table>
   `;
+  updateStickyContextBanner();
 }
 
 // Modal de edición de celda
@@ -3980,6 +4012,7 @@ function renderIndividualDetail() {
         </table>
       </div>
     `;
+    updateStickyContextBanner();
     return;
   }
 
@@ -4193,6 +4226,7 @@ function renderIndividualDetail() {
       </table>
     </div>
   `;
+  updateStickyContextBanner();
 }
 
 // ============================================================================
@@ -4451,6 +4485,7 @@ function renderResumenAnual() {
       </tr></tfoot>
     </table>
   `;
+  updateStickyContextBanner();
 }
 
 function renderProfes() {
@@ -4776,13 +4811,53 @@ function renderReemplazos() {
   `;
 }
 
+let activeTabId = "inicio";
+
+function updateStickyContextBanner() {
+  const banner = document.getElementById("sticky-context-banner");
+  if (!banner) return;
+
+  let text = `${currentMonthName} - PROTEÍNA GYM · PROTEÍNA BOX`;
+  if (activeTabId === "detalle-profesor") {
+    const profSel = document.getElementById("res-prof-select");
+    const profName = (profSel && profSel.value ? profSel.value : (profesores[0] ? profesores[0].name : "")).toUpperCase();
+    text = `${currentMonthName} - REPORTE ${profName}`;
+  } else if (activeTabId === "cronogramas") {
+    const unitSel = document.getElementById("sched-unit");
+    const unitName = (unitSel && unitSel.value ? unitSel.value : "Proteína Gym").toUpperCase();
+    text = `${currentMonthName} - ${unitName}`;
+  } else if (activeTabId === "resumen-mensual") {
+    text = `${currentMonthName} - PROTEÍNA GYM · PROTEÍNA BOX`;
+  } else if (activeTabId === "pagos-cuenta") {
+    text = `${currentMonthName} - PAGOS A CUENTA`;
+  } else if (activeTabId === "adelantos") {
+    text = `${currentMonthName} - ADELANTOS DE SUELDO`;
+  } else if (activeTabId === "reportes-unidad") {
+    text = `${currentMonthName} - COSTOS POR UNIDAD`;
+  } else if (activeTabId === "resumen-anual") {
+    const yrEl = document.getElementById("anual-year-select");
+    const yr = yrEl ? yrEl.value : "2026";
+    text = `RESUMEN ANUAL ${yr} - PROTEÍNA GYM · PROTEÍNA BOX`;
+  } else if (activeTabId === "profes") {
+    text = `${currentMonthName} - PROFESORES Y VENDEDORES`;
+  } else if (activeTabId === "config") {
+    text = `${currentMonthName} - VALOR HORA Y FERIADOS`;
+  } else if (activeTabId === "reemplazos") {
+    text = `${currentMonthName} - HISTORIAL DE REEMPLAZOS`;
+  }
+
+  banner.textContent = text;
+}
+
 function showTab(tabId, btnEl) {
+  activeTabId = tabId;
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.getElementById("view-" + tabId).classList.add("active");
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
   if (tabId === "detalle-profesor") renderIndividualDetail();
   if (tabId === "resumen-mensual") renderResumenMensual();
+  updateStickyContextBanner();
 }
 
 function openTabById(tabId) {
@@ -4803,10 +4878,12 @@ function refreshAll() {
   renderProfes();
   renderConfigAndFeriados();
   renderReemplazos();
+  updateStickyContextBanner();
 }
 
 initScheduleData();
 loadState();
+selectDefaultOpenMonth();
 populateSelects();
 refreshAll();
 
