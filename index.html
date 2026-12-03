@@ -454,7 +454,8 @@
 <nav class="tabs">
   <button class="active" onclick="showTab('inicio', this)">🏠 INICIO</button>
   <button onclick="showTab('cronogramas', this)">📅 CRONOGRAMAS</button>
-  <button onclick="showTab('resumen-mensual', this)">💰 LIQUIDACIÓN Y REPORTES</button>
+  <button onclick="showTab('resumen-mensual', this)">💰 LIQUIDACIÓN GENERAL</button>
+  <button onclick="showTab('detalle-profesor', this)">👤 REPORTE POR PROFESOR</button>
   <button onclick="showTab('pagos-cuenta', this)">💵 PAGOS A CUENTA</button>
   <button onclick="showTab('adelantos', this)">💸 ADELANTOS</button>
   <button onclick="showTab('reportes-unidad', this)">🏢 COSTOS POR UNIDAD</button>
@@ -483,22 +484,27 @@
           <div class="sub">1. Proteína Gym · 2. Proteína Box</div>
         </div>
         <div class="kpi-card" style="cursor:pointer;border-top-color:#15803d" onclick="openTabById('resumen-mensual')">
-          <div class="lbl">2. Liquidación y Reportes</div>
+          <div class="lbl">2. Liquidación General</div>
           <div class="val" style="font-size:1.2rem">Mensual, Semanal y Diario</div>
-          <div class="sub">Pagos, a cuenta, adelantos y horarios</div>
+          <div class="sub">Profesores, vendedores y costos por unidad</div>
+        </div>
+        <div class="kpi-card" style="cursor:pointer;border-top-color:#1d4ed8" onclick="openTabById('detalle-profesor')">
+          <div class="lbl">3. Reporte por Profesor</div>
+          <div class="val" style="font-size:1.2rem">Detalle y Horarios Cubiertos</div>
+          <div class="sub">Horas, pagos a cuenta y captura individual</div>
         </div>
         <div class="kpi-card" style="cursor:pointer;border-top-color:#0284c7" onclick="openTabById('pagos-cuenta')">
-          <div class="lbl">3. Pagos a Cuenta</div>
+          <div class="lbl">4. Pagos a Cuenta</div>
           <div class="val" style="font-size:1.2rem">Pagos Parciales de Sueldo</div>
           <div class="sub">Cantidad de pagos, valor de cada uno y saldo</div>
         </div>
         <div class="kpi-card" style="cursor:pointer;border-top-color:#7c3aed" onclick="openTabById('adelantos')">
-          <div class="lbl">4. Adelantos de Sueldo</div>
+          <div class="lbl">5. Adelantos de Sueldo</div>
           <div class="val" style="font-size:1.2rem">Registrar Adelanto</div>
           <div class="sub">Suma en mes actual y descuenta en mes adelantado</div>
         </div>
         <div class="kpi-card" style="cursor:pointer;border-top-color:#b45309" onclick="openTabById('profes')">
-          <div class="lbl">5. Profesores</div>
+          <div class="lbl">6. Profesores</div>
           <div class="val" style="font-size:1.2rem">Agregar o Editar Profes</div>
           <div class="sub">Altas, bajas y cambio de nombre</div>
         </div>
@@ -603,12 +609,12 @@
   </section>
 
   <!-- ==================================================================== -->
-  <!-- 3. LIQUIDACIÓN Y REPORTES (MENSUAL / SEMANAL / DIARIO) -->
+  <!-- 3. LIQUIDACIÓN GENERAL (MENSUAL / SEMANAL / DIARIO) -->
   <!-- ==================================================================== -->
   <section id="view-resumen-mensual" class="view">
     <div class="card">
       <div class="card-hdr">
-        <h2>Liquidación General y Reportes (Mensual, Semanal y Diario)</h2>
+        <h2>Liquidación General (Mensual, Semanal y Diario)</h2>
         <div class="toolbar no-print" style="margin-bottom:0">
           <label><strong>Mes:</strong>
             <select id="res-month" onchange="syncMonthSelect(this.value)"></select>
@@ -681,43 +687,50 @@
         <h3 style="font-size:1.05rem;margin:20px 0 8px">3. Horas y Costos por Unidad</h3>
         <div class="table-wrap" id="res-mensual-units"></div>
       </div>
+    </div>
+  </section>
 
-      <!-- 4. DETALLE INDIVIDUAL POR PROFESOR (MENSUAL / SEMANAL / DIARIO + PAGOS A CUENTA + CRONOGRAMA DE TURNOS CUBIERTOS + CAPTURA) -->
-      <div style="margin-top:26px;padding-top:20px;border-top:3px solid var(--black)">
-        <div class="card-hdr" style="margin-bottom:12px">
-          <h2>4. Detalle Individual por Profesor / Vendedor y Horarios Cubiertos</h2>
-          <div class="toolbar no-print" style="margin-bottom:0">
-            <label><strong>Profesor:</strong>
-              <select id="res-prof-select" onchange="renderIndividualDetail()"></select>
-            </label>
-            <label><strong>Vista del Detalle:</strong>
-              <select id="ind-mode-select" onchange="onIndividualModeChange()">
-                <option value="mensual">MENSUAL (Mes Seleccionado)</option>
-                <option value="semanal">SEMANAL (Elegir Semana)</option>
-                <option value="diario">DIARIO (Elegir Día)</option>
-              </select>
-            </label>
-            <label id="ind-sub-wrap" style="display:none"><strong id="ind-sub-lbl">Seleccionar:</strong>
-              <select id="ind-sub-select" onchange="renderIndividualDetail()"></select>
-            </label>
-            <button class="btn btn-camera" onclick="captureIndividualDetail('png')">📸 Captura</button>
-          </div>
+  <!-- ==================================================================== -->
+  <!-- 4. REPORTE POR PROFESOR / VENDEDOR Y HORARIOS CUBIERTOS -->
+  <!-- ==================================================================== -->
+  <section id="view-detalle-profesor" class="view">
+    <div class="card">
+      <div class="card-hdr">
+        <h2>Reporte Individual por Profesor / Vendedor y Horarios Cubiertos</h2>
+        <div class="toolbar no-print" style="margin-bottom:0">
+          <label><strong>Mes:</strong>
+            <select id="ind-month" onchange="syncMonthSelect(this.value)"></select>
+          </label>
+          <label><strong>Profesor:</strong>
+            <select id="res-prof-select" onchange="renderIndividualDetail()"></select>
+          </label>
+          <label><strong>Vista del Detalle:</strong>
+            <select id="ind-mode-select" onchange="onIndividualModeChange()">
+              <option value="mensual">MENSUAL (Mes Completo)</option>
+              <option value="semanal">SEMANAL (Elegir Semana)</option>
+              <option value="diario">DIARIO (Elegir Día)</option>
+            </select>
+          </label>
+          <label id="ind-sub-wrap" style="display:none"><strong id="ind-sub-lbl">Seleccionar:</strong>
+            <select id="ind-sub-select" onchange="renderIndividualDetail()"></select>
+          </label>
+          <button class="btn btn-camera" onclick="captureIndividualDetail('png')">📸 Captura</button>
         </div>
+      </div>
 
-        <!-- Carga rápida de Pago a Cuenta desde el Detalle Individual -->
-        <div class="no-print" style="background:#f0fdf4;border:2px solid #16a34a;border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-          <div style="font-size:0.95rem;font-weight:800;color:#14532d">
-            💵 Registrar Pago a Cuenta para este Profesor (<span id="ind-quick-prof-lbl"></span> — <span id="ind-quick-month-lbl"></span>):
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <input type="number" id="ind-quick-pago-amount" placeholder="Monto del pago ($) Ej: 250000" step="1000" min="0" style="min-width:220px;background:#fff" />
-            <button class="btn btn-success" onclick="addQuickPagoFromIndividual()">➕ Agregar Pago a Cuenta</button>
-          </div>
+      <!-- Carga rápida de Pago a Cuenta desde el Detalle Individual -->
+      <div class="no-print" style="background:#f0fdf4;border:2px solid #16a34a;border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div style="font-size:0.95rem;font-weight:800;color:#14532d">
+          💵 Registrar Pago a Cuenta para este Profesor / Vendedor (<span id="ind-quick-prof-lbl"></span> — <span id="ind-quick-month-lbl"></span>):
         </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <input type="number" id="ind-quick-pago-amount" placeholder="Monto ($) Ej: 250000" step="1000" min="0" style="min-width:225px;background:#fff" />
+          <button class="btn btn-success" onclick="addQuickPagoFromIndividual()">➕ Agregar Pago a Cuenta</button>
+        </div>
+      </div>
 
-        <div id="individual-capture-area" class="capture-box">
-          <div id="res-individual-detail"></div>
-        </div>
+      <div id="individual-capture-area" class="capture-box">
+        <div id="res-individual-detail"></div>
       </div>
     </div>
   </section>
@@ -2549,7 +2562,7 @@ function renderFeriadoNormalLists() {
 // RENDERIZADO DE VISTAS Y SELECTORES (RESPETA SIEMPRE EL ORDEN DE PROFESORES)
 // ============================================================================
 function populateSelects() {
-  const monthSelectors = ["sched-month", "res-month", "rep-month", "pac-month"];
+  const monthSelectors = ["sched-month", "res-month", "ind-month", "rep-month", "pac-month"];
   monthSelectors.forEach(id => {
     const el = document.getElementById(id);
     if (el) {
@@ -2811,7 +2824,7 @@ function applyBulkRange() {
 
 function syncMonthSelect(val) {
   currentMonthName = val;
-  ["sched-month", "res-month", "rep-month", "pac-month"].forEach(id => {
+  ["sched-month", "res-month", "ind-month", "rep-month", "pac-month"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.value = val;
   });
@@ -3671,8 +3684,6 @@ function renderResumenMensual() {
       </tr></tfoot>
     </table>
   `;
-
-  renderIndividualDetail();
 }
 
 // ============================================================================
@@ -4549,6 +4560,8 @@ function showTab(tabId, btnEl) {
   document.getElementById("view-" + tabId).classList.add("active");
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
+  if (tabId === "detalle-profesor") renderIndividualDetail();
+  if (tabId === "resumen-mensual") renderResumenMensual();
 }
 
 function openTabById(tabId) {
@@ -4561,6 +4574,7 @@ function refreshAll() {
   renderHome();
   renderSchedule();
   renderResumenMensual();
+  renderIndividualDetail();
   renderPagosACuenta();
   renderAdelantos();
   renderReportesPorUnidad();
