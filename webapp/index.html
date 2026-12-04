@@ -34,40 +34,41 @@
       -webkit-tap-highlight-color: transparent;
     }
     header {
-      background: linear-gradient(135deg, #0a0a0a 0%, #1f1f23 100%);
+      background: #09090b;
       color: #fff;
-      padding: 14px 20px;
+      padding: 10px 22px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      border-bottom: 4px solid var(--yellow);
-      box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+      gap: 12px;
+      border-bottom: 1px solid #27272a;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
     .brand-logo {
-      width: 60px;
-      height: 60px;
+      width: 46px;
+      height: 46px;
       object-fit: contain;
       filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
       flex-shrink: 0;
     }
     .brand h1 {
-      font-size: 1.35rem;
+      font-size: 1.18rem;
       font-weight: 800;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.04em;
       color: var(--yellow);
       text-transform: uppercase;
+      line-height: 1.15;
     }
     .brand p {
-      font-size: 0.9rem;
-      color: #e4e4e7;
-      font-weight: 500;
+      font-size: 0.8rem;
+      color: #a1a1aa;
+      font-weight: 600;
+      letter-spacing: 0.01em;
     }
     .header-right {
       display: flex;
@@ -78,50 +79,113 @@
     .sync-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
+      font-size: 0.78rem;
+      font-weight: 700;
       background: #18181b;
-      border: 2px solid #22c55e;
+      border: 1px solid rgba(34, 197, 94, 0.45);
       color: #86efac;
       user-select: none;
     }
+    .sync-badge .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      flex-shrink: 0;
+    }
     .sync-badge.offline {
-      border-color: #eab308;
+      border-color: rgba(234, 179, 8, 0.55);
       color: #fde047;
     }
+    .sync-badge.offline .status-dot {
+      background: #eab308;
+      box-shadow: 0 0 8px #eab308;
+    }
+    .btn-header-excel {
+      background: #15803d;
+      color: #fff;
+      border: 1px solid #22c55e;
+      padding: 7px 14px;
+      min-height: 36px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-header-excel:hover {
+      background: #166534;
+    }
+    .mobile-nav-toggle {
+      display: none;
+      background: #18181b;
+      color: var(--yellow);
+      border: 1px solid #3f3f46;
+      padding: 7px 12px;
+      min-height: 36px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-items: center;
+      gap: 6px;
+    }
 
+    .nav-shell {
+      background: #111114;
+      border-bottom: 1px solid #27272a;
+    }
     nav.tabs {
-      background: var(--charcoal);
+      max-width: 1600px;
+      margin: 0 auto;
       display: flex;
-      overflow-x: auto;
-      padding: 0 12px;
-      gap: 4px;
-      border-bottom: 2px solid #000;
-      -webkit-overflow-scrolling: touch;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 8px 14px;
+      gap: 5px;
     }
     nav.tabs button {
       background: transparent;
-      color: #e4e4e7;
-      border: none;
-      padding: 13px 15px;
-      font-size: 0.92rem;
-      font-weight: 700;
+      color: #d4d4d8;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      border-bottom: 4px solid transparent;
-      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    nav.tabs button svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.88;
     }
     nav.tabs button:hover {
       color: var(--yellow);
       background: rgba(245, 230, 0, 0.08);
+      border-color: rgba(245, 230, 0, 0.25);
     }
     nav.tabs button.active {
       color: var(--black);
       background: var(--yellow);
-      border-bottom-color: #ca8a04;
+      border-color: var(--yellow);
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(245, 230, 0, 0.22);
+    }
+    nav.tabs button.active svg {
+      opacity: 1;
     }
 
     .subtabs {
@@ -164,16 +228,16 @@
       top: 0;
       z-index: 50;
       width: 100%;
-      background: var(--black);
+      background: #09090b;
       color: var(--yellow);
       border-bottom: 3px solid var(--yellow);
-      padding: 10px 20px;
+      padding: 9px 20px;
       text-align: center;
-      font-size: 1.25rem;
-      font-weight: 900;
-      letter-spacing: 0.03em;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
     }
 
     main { max-width: 1600px; margin: 0 auto; padding: 18px; }
@@ -509,11 +573,33 @@
     }
 
     /* Ajustes especiales para Celular (Mobile Responsive) */
-    @media (max-width: 768px) {
-      header { padding: 12px 14px; }
-      .brand-logo { width: 48px; height: 48px; }
-      .brand h1 { font-size: 1.15rem; }
-      .brand p { font-size: 0.8rem; }
+    @media (max-width: 860px) {
+      header { padding: 10px 14px; }
+      .brand-logo { width: 40px; height: 40px; }
+      .brand h1 { font-size: 1.05rem; }
+      .brand p { font-size: 0.76rem; }
+      .header-right { gap: 8px; }
+      .sync-badge { font-size: 0.74rem; padding: 5px 10px; }
+      .btn-header-excel { padding: 6px 10px; font-size: 0.76rem; }
+      .mobile-nav-toggle { display: inline-flex; }
+      nav.tabs {
+        display: none;
+        grid-template-columns: repeat(2, 1fr);
+        padding: 10px 12px;
+        gap: 6px;
+      }
+      nav.tabs.open { display: grid; }
+      nav.tabs button {
+        justify-content: flex-start;
+        padding: 9px 10px;
+        font-size: 0.8rem;
+        background: #18181b;
+        border-color: #27272a;
+      }
+      nav.tabs button.active {
+        background: var(--yellow);
+        color: var(--black);
+      }
       main { padding: 10px; }
       .card { padding: 14px; }
       .card-hdr { flex-direction: column; align-items: stretch; }
@@ -522,11 +608,11 @@
       .toolbar select, .toolbar input { width: 100%; }
       .toolbar button.btn { width: 100%; }
       .prof-picker { grid-template-columns: repeat(2, 1fr); }
-      .sticky-context-banner { font-size: 0.98rem; padding: 8px 12px; }
+      .sticky-context-banner { font-size: 0.92rem; padding: 8px 12px; letter-spacing: 0.04em; }
     }
 
     @media print {
-      header, nav.tabs, .no-print { display: none !important; }
+      header, .nav-shell, nav.tabs, .no-print { display: none !important; }
       main { padding: 0; }
       .card { box-shadow: none; border: 1px solid #000; }
     }
@@ -544,25 +630,67 @@
   </div>
   <div class="header-right">
     <div id="sync-status-badge" class="sync-badge">
-      🟢 Conectado Online
+      <span class="status-dot"></span> Conectado Online
     </div>
-    <button class="btn btn-excel" onclick="exportAllUnitsToExcel()">📥 Descargar Excel</button>
+    <button class="btn-header-excel" onclick="exportAllUnitsToExcel()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Descargar Excel
+    </button>
+    <button type="button" class="mobile-nav-toggle" onclick="toggleMobileNav()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      Menú
+    </button>
   </div>
 </header>
 
-<nav class="tabs">
-  <button class="active" onclick="showTab('inicio', this)">🏠 INICIO</button>
-  <button onclick="showTab('cronogramas', this)">📅 CRONOGRAMAS</button>
-  <button onclick="showTab('resumen-mensual', this)">💰 LIQUIDACIÓN GENERAL</button>
-  <button onclick="showTab('detalle-profesor', this)">👤 REPORTE POR PROFESOR</button>
-  <button onclick="showTab('pagos-cuenta', this)">💵 PAGOS A CUENTA</button>
-  <button onclick="showTab('adelantos', this)">💸 ADELANTOS</button>
-  <button onclick="showTab('reportes-unidad', this)">🏢 COSTOS POR UNIDAD</button>
-  <button onclick="showTab('resumen-anual', this)">📊 RESUMEN ANUAL</button>
-  <button onclick="showTab('profes', this)">👥 PROFES</button>
-  <button onclick="showTab('config', this)">⚙️ VALOR HORA Y FERIADOS</button>
-  <button onclick="showTab('reemplazos', this)">🔄 REEMPLAZOS</button>
-</nav>
+<div class="nav-shell">
+  <nav class="tabs" id="main-nav-tabs">
+    <button class="active" onclick="showTab('inicio', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Inicio
+    </button>
+    <button onclick="showTab('cronogramas', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Cronogramas
+    </button>
+    <button onclick="showTab('resumen-mensual', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      Liquidación General
+    </button>
+    <button onclick="showTab('detalle-profesor', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Reporte por Profesor
+    </button>
+    <button onclick="showTab('pagos-cuenta', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Registrar Pago
+    </button>
+    <button onclick="showTab('adelantos', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 16 16 12 12 8"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      Registrar Adelanto
+    </button>
+    <button onclick="showTab('reportes-unidad', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="6" x2="9.01" y2="6"/><line x1="15" y1="6" x2="15.01" y2="6"/><line x1="9" y1="10" x2="9.01" y2="10"/><line x1="15" y1="10" x2="15.01" y2="10"/><line x1="9" y1="14" x2="9.01" y2="14"/><line x1="15" y1="14" x2="15.01" y2="14"/></svg>
+      Costos por Unidad
+    </button>
+    <button onclick="showTab('resumen-anual', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Resumen Anual
+    </button>
+    <button onclick="showTab('profes', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Profes
+    </button>
+    <button onclick="showTab('config', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Valor Hora y Feriados
+    </button>
+    <button onclick="showTab('reemplazos', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      Reemplazos
+    </button>
+  </nav>
+</div>
 
 <div id="sticky-context-banner" class="sticky-context-banner">OCTUBRE 2026 - PROTEÍNA GYM · PROTEÍNA BOX</div>
 
@@ -576,7 +704,7 @@
     <div class="card">
       <div class="card-hdr">
         <h2>Accesos Rápidos</h2>
-        <button class="btn btn-excel" onclick="exportAllUnitsToExcel()">📥 Descargar Excel</button>
+        <button class="btn btn-excel" onclick="exportAllUnitsToExcel()">Descargar Excel</button>
       </div>
       <div class="kpi-grid">
         <div class="kpi-card" style="cursor:pointer;border-top-color:var(--yellow-border)" onclick="openTabById('cronogramas')">
@@ -592,16 +720,16 @@
         <div class="kpi-card" style="cursor:pointer;border-top-color:#1d4ed8" onclick="openTabById('detalle-profesor')">
           <div class="lbl">3. Reporte por Profesor</div>
           <div class="val" style="font-size:1.2rem">Detalle y Horarios Cubiertos</div>
-          <div class="sub">Horas, pagos a cuenta y captura individual</div>
+          <div class="sub">Horas, pagos y captura individual</div>
         </div>
         <div class="kpi-card" style="cursor:pointer;border-top-color:#0284c7" onclick="openTabById('pagos-cuenta')">
-          <div class="lbl">4. Pagos a Cuenta</div>
+          <div class="lbl">4. Registrar Pago</div>
           <div class="val" style="font-size:1.2rem">Pagos Parciales de Sueldo</div>
           <div class="sub">Cantidad de pagos, valor de cada uno y saldo</div>
         </div>
         <div class="kpi-card" style="cursor:pointer;border-top-color:#7c3aed" onclick="openTabById('adelantos')">
-          <div class="lbl">5. Adelantos de Sueldo</div>
-          <div class="val" style="font-size:1.2rem">Registrar Adelanto</div>
+          <div class="lbl">5. Registrar Adelanto</div>
+          <div class="val" style="font-size:1.2rem">Adelantos de Sueldo</div>
           <div class="sub">Suma en mes actual y descuenta en mes adelantado</div>
         </div>
         <div class="kpi-card" style="cursor:pointer;border-top-color:#b45309" onclick="openTabById('profes')">
@@ -852,7 +980,7 @@
   <section id="view-pagos-cuenta" class="view">
     <div class="card">
       <div class="card-hdr">
-        <h2>💵 Pagos a Cuenta (Pagos Parciales de Sueldos)</h2>
+        <h2>Registrar Pago (Pagos Parciales de Sueldos)</h2>
         <div class="toolbar" style="margin-bottom:0">
           <label><strong>Mes de Liquidación:</strong>
             <select id="pac-month" onchange="syncMonthSelect(this.value)"></select>
@@ -894,7 +1022,7 @@
   <section id="view-adelantos" class="view">
     <div class="card">
       <div class="card-hdr">
-        <h2>💸 Gestión de Adelantos de Profesores</h2>
+        <h2>Registrar Adelanto</h2>
       </div>
       <div style="background:var(--yellow-soft);border:2px solid var(--yellow-border);border-radius:10px;padding:16px;margin-bottom:18px">
         <div style="font-size:1rem;font-weight:800;margin-bottom:10px">
@@ -1497,10 +1625,10 @@ function updateSyncBadge(isOnline) {
   if (!badge) return;
   if (isOnline) {
     badge.className = "sync-badge";
-    badge.textContent = "🟢 Conectado Online";
+    badge.innerHTML = `<span class="status-dot"></span> Conectado Online`;
   } else {
     badge.className = "sync-badge offline";
-    badge.textContent = "🟡 Guardado en el dispositivo";
+    badge.innerHTML = `<span class="status-dot"></span> Guardado en el dispositivo`;
   }
 }
 
@@ -4829,9 +4957,9 @@ function updateStickyContextBanner() {
   } else if (activeTabId === "resumen-mensual") {
     text = `${currentMonthName} - PROTEÍNA GYM · PROTEÍNA BOX`;
   } else if (activeTabId === "pagos-cuenta") {
-    text = `${currentMonthName} - PAGOS A CUENTA`;
+    text = `${currentMonthName} - REGISTRAR PAGO`;
   } else if (activeTabId === "adelantos") {
-    text = `${currentMonthName} - ADELANTOS DE SUELDO`;
+    text = `${currentMonthName} - REGISTRAR ADELANTO`;
   } else if (activeTabId === "reportes-unidad") {
     text = `${currentMonthName} - COSTOS POR UNIDAD`;
   } else if (activeTabId === "resumen-anual") {
@@ -4849,12 +4977,19 @@ function updateStickyContextBanner() {
   banner.textContent = text;
 }
 
+function toggleMobileNav() {
+  const nav = document.getElementById("main-nav-tabs");
+  if (nav) nav.classList.toggle("open");
+}
+
 function showTab(tabId, btnEl) {
   activeTabId = tabId;
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.getElementById("view-" + tabId).classList.add("active");
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
+  const nav = document.getElementById("main-nav-tabs");
+  if (nav) nav.classList.remove("open");
   if (tabId === "detalle-profesor") renderIndividualDetail();
   if (tabId === "resumen-mensual") renderResumenMensual();
   updateStickyContextBanner();
