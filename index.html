@@ -9,32 +9,51 @@
     :root {
       --bg: #f4f4f5;
       --surface: #ffffff;
-      --black: #0a0a0a;
+      --black: #09090b;
       --charcoal: #18181b;
       --slate: #27272a;
       --muted: #52525b;
-      --border: #d4d4d8;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
       --yellow: #f5e600;
-      --yellow-hover: #fde047;
+      --yellow-hover: #e0d200;
       --yellow-soft: #fefce8;
       --yellow-border: #eab308;
+      --emerald: #16a34a;
+      --emerald-soft: #dcfce7;
+      --emerald-text: #15803d;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --amber-text: #92400e;
+      --crimson: #dc2626;
+      --crimson-soft: #fee2e2;
+      --crimson-text: #991b1b;
       --gym: #18181b;
       --box: #065f46;
       --edit-green: #f0fdf4;
       --double-red: #fee2e2;
       --double-text: #991b1b;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(9, 9, 11, 0.06);
+      --shadow-md: 0 4px 12px rgba(9, 9, 11, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--black);
       line-height: 1.5;
       font-size: 16px;
       -webkit-tap-highlight-color: transparent;
     }
+
+    /* ====================================================================== */
+    /* HEADER & TOP NAVIGATION                                                */
+    /* ====================================================================== */
     header {
-      background: #09090b;
+      background: var(--black);
       color: #fff;
       padding: 10px 22px;
       display: flex;
@@ -42,7 +61,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      border-bottom: 1px solid #27272a;
+      border-bottom: 1px solid var(--slate);
     }
     .brand {
       display: flex;
@@ -50,14 +69,14 @@
       gap: 12px;
     }
     .brand-logo {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       object-fit: contain;
       filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
       flex-shrink: 0;
     }
     .brand h1 {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       color: var(--yellow);
@@ -65,10 +84,9 @@
       line-height: 1.15;
     }
     .brand p {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #a1a1aa;
       font-weight: 600;
-      letter-spacing: 0.01em;
     }
     .header-right {
       display: flex;
@@ -79,13 +97,13 @@
     .sync-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      background: #18181b;
-      border: 1px solid rgba(34, 197, 94, 0.45);
+      background: var(--charcoal);
+      border: 1px solid rgba(22, 163, 74, 0.45);
       color: #86efac;
       user-select: none;
     }
@@ -93,54 +111,38 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
       flex-shrink: 0;
     }
     .sync-badge.offline {
-      border-color: rgba(234, 179, 8, 0.55);
-      color: #fde047;
+      border-color: rgba(217, 119, 6, 0.55);
+      color: #fde68a;
     }
     .sync-badge.offline .status-dot {
-      background: #eab308;
-      box-shadow: 0 0 8px #eab308;
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
     }
     .btn-header-excel {
-      background: #15803d;
+      background: var(--emerald);
       color: #fff;
-      border: 1px solid #22c55e;
-      padding: 7px 14px;
-      min-height: 36px;
-      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 8px 14px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: background 0.15s, transform 0.1s;
+      transition: background 0.15s;
     }
-    .btn-header-excel:hover {
-      background: #166534;
-    }
-    .mobile-nav-toggle {
-      display: none;
-      background: #18181b;
-      color: var(--yellow);
-      border: 1px solid #3f3f46;
-      padding: 7px 12px;
-      min-height: 36px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      align-items: center;
-      gap: 6px;
-    }
+    .btn-header-excel:hover { background: var(--emerald-text); }
 
     .nav-shell {
       background: #111114;
-      border-bottom: 1px solid #27272a;
+      border-bottom: 1px solid var(--slate);
     }
     nav.tabs {
       max-width: 1600px;
@@ -148,14 +150,27 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
+      align-items: center;
       padding: 8px 14px;
-      gap: 5px;
+      gap: 6px;
+    }
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-divider {
+      width: 1px;
+      height: 22px;
+      background: #3f3f46;
+      margin: 0 6px;
     }
     nav.tabs button {
       background: transparent;
       color: #d4d4d8;
       border: 1px solid transparent;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       padding: 7px 11px;
       font-size: 0.82rem;
       font-weight: 600;
@@ -182,64 +197,132 @@
       background: var(--yellow);
       border-color: var(--yellow);
       font-weight: 800;
-      box-shadow: 0 2px 8px rgba(245, 230, 0, 0.22);
+      box-shadow: 0 2px 8px rgba(245, 230, 0, 0.2);
     }
-    nav.tabs button.active svg {
-      opacity: 1;
-    }
+    nav.tabs button.active svg { opacity: 1; }
 
-    .subtabs {
-      display: flex;
-      gap: 8px;
-      margin: 14px 0 12px;
-      border-bottom: 3px solid var(--black);
-      padding-bottom: 8px;
-      flex-wrap: wrap;
-    }
-    .subtab-btn {
-      flex: 1 1 200px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      background: #f4f4f5;
-      color: var(--black);
-      font-size: 0.98rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.15s;
-    }
-    .subtab-btn:hover {
-      background: var(--yellow-soft);
-      border-color: var(--yellow-border);
-    }
-    .subtab-btn.active {
-      background: var(--yellow);
-      color: var(--black);
-      border-color: var(--black);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-    }
-
+    /* Sticky Context Banner */
     .sticky-context-banner {
       position: sticky;
       top: 0;
       z-index: 50;
       width: 100%;
-      background: #09090b;
+      background: var(--black);
       color: var(--yellow);
       border-bottom: 3px solid var(--yellow);
       padding: 9px 20px;
       text-align: center;
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+      box-shadow: 0 4px 12px rgba(9, 9, 11, 0.2);
     }
 
+    /* Mobile Fixed Bottom Navigation + More Drawer */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      background: var(--black);
+      border-top: 2px solid var(--slate);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.28);
+      padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+    }
+    .mobile-bottom-nav button {
+      flex: 1;
+      min-height: 52px;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      color: #a1a1aa;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mobile-bottom-nav button svg {
+      width: 20px;
+      height: 20px;
+    }
+    .mobile-bottom-nav button.active {
+      color: var(--black);
+      background: var(--yellow);
+      font-weight: 800;
+    }
+
+    .mobile-more-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.68);
+      z-index: 95;
+      align-items: flex-end;
+    }
+    .mobile-more-backdrop.open { display: flex; }
+    .mobile-more-sheet {
+      width: 100%;
+      background: var(--charcoal);
+      color: #fff;
+      border-top: 3px solid var(--yellow);
+      border-radius: 18px 18px 0 0;
+      padding: 14px 16px calc(22px + env(safe-area-inset-bottom));
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+    .mobile-more-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--slate);
+    }
+    .mobile-more-header span {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--yellow);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mobile-more-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mobile-more-list button {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--slate);
+      background: #111114;
+      color: #f4f4f5;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .mobile-more-list button.active {
+      background: var(--yellow);
+      color: var(--black);
+      border-color: var(--yellow);
+    }
+
+    /* ====================================================================== */
+    /* LAYOUT, CARDS, BUTTONS, INPUTS                                         */
+    /* ====================================================================== */
     main { max-width: 1600px; margin: 0 auto; padding: 18px; }
     .view { display: none; }
     .view.active { display: block; }
@@ -252,23 +335,28 @@
     }
     .kpi-card {
       background: var(--surface);
-      border: 2px solid var(--border);
-      border-top: 5px solid var(--black);
-      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--black);
+      border-radius: var(--radius-md);
       padding: 15px 16px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s, box-shadow 0.12s;
     }
-    .kpi-card .lbl { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
-    .kpi-card .val { font-size: 1.45rem; font-weight: 800; margin-top: 4px; color: var(--black); }
-    .kpi-card .sub { font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
+    .kpi-card[onclick]:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .kpi-card .lbl { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; color: var(--muted); letter-spacing: 0.03em; }
+    .kpi-card .val { font-size: 1.4rem; font-weight: 800; margin-top: 4px; color: var(--black); }
+    .kpi-card .sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
 
     .card {
       background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       padding: 18px;
       margin-bottom: 18px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      box-shadow: var(--shadow-sm);
     }
     .card-hdr {
       display: flex;
@@ -278,9 +366,9 @@
       gap: 12px;
       margin-bottom: 14px;
       padding-bottom: 12px;
-      border-bottom: 2px solid #e4e4e7;
+      border-bottom: 1px solid var(--border);
     }
-    .card-hdr h2 { font-size: 1.18rem; font-weight: 800; color: var(--black); }
+    .card-hdr h2 { font-size: 1.15rem; font-weight: 800; color: var(--black); display: inline-flex; align-items: center; gap: 8px; }
 
     .toolbar {
       display: flex;
@@ -293,29 +381,98 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
     select, input[type="text"], input[type="number"], input[type="date"] {
       padding: 10px 12px;
-      border: 2px solid #71717a;
-      border-radius: 8px;
-      font-size: 0.96rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 16px;
       background: #fff;
       color: var(--black);
-      font-weight: 700;
+      font-weight: 600;
       min-height: 44px;
     }
     select:focus, input:focus {
-      outline: 3px solid var(--yellow-border);
+      outline: 3px solid rgba(245, 230, 0, 0.55);
       border-color: var(--black);
     }
+
     button.btn {
       padding: 10px 16px;
       min-height: 44px;
-      border-radius: 8px;
-      border: 2px solid transparent;
-      font-size: 0.92rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+    button.btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn-primary {
+      background: var(--black);
+      color: var(--yellow);
+      border-color: var(--black);
+    }
+    .btn-primary:hover { background: var(--slate); }
+    .btn-success {
+      background: var(--yellow);
+      color: var(--black);
+      border-color: var(--black);
       font-weight: 800;
+    }
+    .btn-success:hover { background: var(--yellow-hover); }
+    .btn-excel {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald-text);
+    }
+    .btn-excel:hover { background: var(--emerald-text); }
+    .btn-camera {
+      background: var(--charcoal);
+      color: #fff;
+      border-color: var(--black);
+    }
+    .btn-camera:hover { background: var(--black); }
+    .btn-danger {
+      background: var(--crimson);
+      color: #fff;
+      border-color: #b91c1c;
+    }
+    .btn-amber {
+      background: var(--amber);
+      color: #fff;
+      border-color: #b45309;
+    }
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border-strong);
+      color: var(--black);
+    }
+    .btn-outline:hover { background: var(--bg); border-color: var(--black); }
+
+    /* Segmented Control (Gym / Box, Día / Semana / Mes) */
+    .segmented-ctrl {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .segmented-ctrl button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      min-height: 38px;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -323,73 +480,164 @@
       gap: 6px;
       transition: all 0.15s;
     }
-    .btn-primary {
+    .segmented-ctrl button.active {
       background: var(--black);
       color: var(--yellow);
-      border-color: var(--black);
-    }
-    .btn-primary:hover {
-      background: #27272a;
-    }
-    .btn-success {
-      background: var(--yellow);
-      color: var(--black);
-      border-color: #ca8a04;
-    }
-    .btn-success:hover {
-      background: var(--yellow-hover);
-    }
-    .btn-excel {
-      background: #15803d;
-      color: #fff;
-      border-color: #166534;
-    }
-    .btn-excel:hover {
-      background: #166534;
-    }
-    .btn-camera {
-      background: #1d4ed8;
-      color: #fff;
-      border-color: #1e40af;
-    }
-    .btn-camera:hover {
-      background: #1e40af;
-    }
-    .btn-danger {
-      background: #dc2626;
-      color: #fff;
-      border-color: #b91c1c;
-    }
-    .btn-amber {
-      background: #d97706;
-      color: #fff;
-    }
-    .btn-outline {
-      background: #fff;
-      border-color: #71717a;
-      color: var(--black);
-    }
-    .btn-outline:hover {
-      background: #f4f4f5;
+      box-shadow: var(--shadow-sm);
     }
 
+    /* Accordion (Carga Rápida de Turnos) */
+    .accordion-box {
+      border: 1.5px solid var(--yellow-border);
+      background: var(--yellow-soft);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      background: var(--yellow-soft);
+      border: none;
+      padding: 12px 16px;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--black);
+      cursor: pointer;
+      text-align: left;
+    }
+    .accordion-trigger-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .accordion-body {
+      display: none;
+      padding: 0 16px 14px;
+      border-top: 1px solid rgba(234, 179, 8, 0.35);
+    }
+    .accordion-body.open { display: block; padding-top: 12px; }
+
+    /* Live Balance Card (Registrar Pago) */
+    .live-balance-card {
+      background: var(--black);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 2px solid var(--slate);
+    }
+    .live-balance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .live-balance-metric {
+      background: var(--charcoal);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      border: 1px solid var(--slate);
+    }
+    .live-balance-metric .m-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #a1a1aa;
+      letter-spacing: 0.03em;
+    }
+    .live-balance-metric .m-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .pac-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .pac-form-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .pac-form-grid select,
+    .pac-form-grid input {
+      width: 100%;
+      min-height: 48px;
+      font-size: 16px;
+    }
+    .pac-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .pac-actions-row button {
+      min-height: 48px;
+      width: 100%;
+      font-size: 0.96rem;
+    }
+
+    /* Subtabs (Liquidación General) */
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0 12px;
+      border-bottom: 2px solid var(--black);
+      padding-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .subtab-btn {
+      flex: 1 1 200px;
+      padding: 12px 16px;
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--black);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .subtab-btn:hover { background: var(--yellow-soft); border-color: var(--yellow-border); }
+    .subtab-btn.active {
+      background: var(--yellow);
+      color: var(--black);
+      border-color: var(--black);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ====================================================================== */
+    /* TABLES & STICKY COLUMNS                                                */
+    /* ====================================================================== */
     .table-wrap {
       overflow-x: auto;
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border-strong);
       border-radius: 10px;
       -webkit-overflow-scrolling: touch;
       background: #fff;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th, td { padding: 9px 10px; border: 1px solid #d4d4d8; text-align: left; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 9px 10px; border: 1px solid var(--border); text-align: left; }
     th {
       background: var(--charcoal);
       color: var(--yellow);
-      font-weight: 800;
+      font-weight: 700;
       text-align: center;
       white-space: nowrap;
+      font-size: 0.84rem;
     }
-    /* Fijar primera columna para navegar cómodo sin perder el nombre */
     .sticky-col {
       position: sticky;
       left: 0;
@@ -397,77 +645,76 @@
       background: #ffffff !important;
       border-right: 2px solid var(--black) !important;
     }
-    .sched-table .sticky-col {
-      background: #f4f4f5 !important;
-    }
-    th.sticky-col {
-      background: var(--charcoal) !important;
-      z-index: 3;
-    }
+    .sched-table .sticky-col { background: #f4f4f5 !important; }
+    th.sticky-col { background: var(--charcoal) !important; z-index: 3; }
     tr.tot-row td {
       background: var(--yellow-soft);
       font-weight: 800;
-      border-top: 3px solid var(--black);
-      font-size: 0.96rem;
+      border-top: 2px solid var(--black);
+      font-size: 0.94rem;
     }
-    tr.tot-row td.sticky-col {
-      background: var(--yellow-soft) !important;
-    }
-    .compact-table table { font-size: 0.84rem; }
+    tr.tot-row td.sticky-col { background: var(--yellow-soft) !important; }
+
+    .compact-table table { font-size: 0.83rem; }
     .compact-table th {
       white-space: normal;
       line-height: 1.2;
       font-size: 0.76rem;
       padding: 7px 6px;
     }
-    .compact-table td {
-      padding: 6px 7px;
-      white-space: nowrap;
-    }
-    .compact-table .chip {
-      padding: 3px 8px;
-      font-size: 0.78rem;
-      margin: 1px;
-    }
-    .fit-table {
-      overflow-x: visible;
-    }
-    .fit-table table {
-      width: 100%;
-      font-size: 0.82rem;
-    }
-    .fit-table th {
-      white-space: normal;
-      line-height: 1.2;
-      font-size: 0.76rem;
-      padding: 7px 6px;
-    }
-    .fit-table td {
-      padding: 6px 6px;
-      white-space: normal;
-      word-break: break-word;
-    }
-    .fit-table .chip {
-      font-size: 0.74rem;
-      padding: 2px 7px;
-      margin: 1px;
-      white-space: normal;
-    }
+    .compact-table td { padding: 6px 7px; white-space: nowrap; }
+    .compact-table .chip { padding: 3px 8px; font-size: 0.76rem; margin: 1px; }
+
+    .fit-table { overflow-x: visible; }
+    .fit-table table { width: 100%; font-size: 0.82rem; }
+    .fit-table th { white-space: normal; line-height: 1.2; font-size: 0.76rem; padding: 7px 6px; }
+    .fit-table td { padding: 6px 6px; white-space: normal; word-break: break-word; }
+    .fit-table .chip { font-size: 0.74rem; padding: 2px 7px; margin: 1px; white-space: normal; }
+
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .center { text-align: center; }
 
-    /* Chips de Profesores */
+    /* Mobile Card List (Registrar Pago) */
+    .mobile-card-list { display: none; }
+    .mobile-pay-card {
+      background: #fff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mobile-pay-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mobile-pay-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+    .mobile-pay-metrics .lbl { font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .mobile-pay-metrics .val { font-size: 0.92rem; font-weight: 800; }
+
+    /* Chips & Badges */
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 800;
+      font-size: 0.82rem;
+      font-weight: 700;
       margin: 2px;
       white-space: nowrap;
-      border: 1px solid rgba(0,0,0,0.2);
+      border: 1px solid rgba(0,0,0,0.16);
     }
     .sched-cell {
       min-width: 135px;
@@ -478,15 +725,12 @@
       vertical-align: middle;
       text-align: center;
     }
-    .sched-cell:hover {
-      outline: 3px solid var(--black);
-      background: var(--yellow-soft);
-    }
+    .sched-cell:hover { outline: 2px solid var(--black); background: var(--yellow-soft); }
     .sched-cell.double-day { background: #fff1f2; }
     .sched-cell.double-day:hover { background: #ffe4e6; }
     .badge-double {
-      background: #fee2e2;
-      color: #991b1b;
+      background: var(--crimson-soft);
+      color: var(--crimson-text);
       font-size: 0.72rem;
       font-weight: 800;
       padding: 2px 7px;
@@ -497,24 +741,25 @@
       background: #3f3f46;
       color: #fff;
       font-size: 0.72rem;
+      font-weight: 700;
       padding: 2px 7px;
       border-radius: 4px;
       display: inline-block;
     }
 
-    /* Tarjeta de captura individual para enviar por WhatsApp al profesor */
+    /* Capture Box (WhatsApp PNG) */
     .capture-box {
       background: #ffffff;
       border: 2px solid var(--black);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       padding: 18px;
       margin-top: 10px;
     }
     .capture-header {
       background: var(--black);
       color: var(--yellow);
-      padding: 12px 16px;
-      border-radius: 8px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
       margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
@@ -523,11 +768,11 @@
       gap: 10px;
     }
 
-    /* Modal de Multiselección y Reemplazos */
+    /* Modal / Bottom Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.65);
+      background: rgba(9, 9, 11, 0.68);
       display: none;
       align-items: center;
       justify-content: center;
@@ -537,7 +782,7 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: #fff;
-      border: 3px solid var(--black);
+      border: 2px solid var(--black);
       border-radius: 14px;
       max-width: 560px;
       width: 100%;
@@ -545,6 +790,14 @@
       overflow-y: auto;
       padding: 20px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+    .modal-drag-handle {
+      display: none;
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: #d4d4d8;
+      margin: 0 auto 12px;
     }
     .modal h3 { font-size: 1.15rem; margin-bottom: 6px; color: var(--black); }
     .prof-picker {
@@ -558,92 +811,59 @@
       align-items: center;
       gap: 8px;
       padding: 10px 11px;
-      border: 2px solid var(--border);
-      border-radius: 8px;
+      min-height: 44px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
       cursor: pointer;
       user-select: none;
     }
-    .prof-opt input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-    }
-    .prof-opt.selected {
-      border: 2px solid var(--black);
-      box-shadow: 0 0 0 3px var(--yellow);
-    }
+    .prof-opt input[type="checkbox"] { width: 18px; height: 18px; }
+    .prof-opt.selected { border: 2px solid var(--black); box-shadow: 0 0 0 3px var(--yellow); }
 
-    /* Ajustes especiales para Celular (Mobile Responsive) */
+    /* ====================================================================== */
+    /* MOBILE RESPONSIVE (<= 860px)                                           */
+    /* ====================================================================== */
     @media (max-width: 860px) {
-      header { padding: 12px 14px; gap: 10px; }
-      .brand-logo { width: 42px; height: 42px; }
-      .brand h1 { font-size: 1.08rem; }
-      .brand p { font-size: 0.78rem; }
-      .header-right {
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-      }
-      .sync-badge {
-        width: 100%;
-        justify-content: center;
-        font-size: 0.84rem;
-        padding: 8px 12px;
-      }
-      .btn-header-excel {
-        width: 100%;
-        justify-content: center;
-        min-height: 46px;
-        padding: 11px 14px;
-        font-size: 0.94rem;
-      }
-      .mobile-nav-toggle {
-        display: inline-flex;
-        width: 100%;
-        justify-content: center;
-        min-height: 48px;
-        padding: 12px 14px;
-        font-size: 0.96rem;
-      }
-      nav.tabs {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        padding: 10px 12px;
-        gap: 8px;
-      }
-      nav.tabs.open { display: flex; }
-      nav.tabs button {
-        width: 100%;
-        min-height: 48px;
-        justify-content: flex-start;
-        padding: 13px 16px;
-        font-size: 0.96rem;
-        gap: 10px;
-        background: #18181b;
-        border-color: #27272a;
-      }
-      nav.tabs button svg {
-        width: 18px;
-        height: 18px;
-      }
-      nav.tabs button.active {
-        background: var(--yellow);
-        color: var(--black);
-      }
-      main { padding: 10px; }
+      header { padding: 10px 14px; gap: 10px; }
+      .brand-logo { width: 38px; height: 38px; }
+      .brand h1 { font-size: 1.02rem; }
+      .brand p { font-size: 0.74rem; }
+      .header-right { gap: 8px; }
+      .sync-badge { font-size: 0.74rem; padding: 5px 10px; }
+      .btn-header-excel { padding: 7px 10px; font-size: 0.76rem; min-height: 36px; }
+
+      .nav-shell { display: none; }
+      .mobile-bottom-nav { display: flex; }
+
+      main { padding: 10px 10px 84px; }
       .card { padding: 14px; }
       .card-hdr { flex-direction: column; align-items: stretch; }
       .toolbar { width: 100%; }
-      .toolbar label { flex: 1 1 calc(50% - 6px); min-width: 135px; }
-      .toolbar select, .toolbar input { width: 100%; }
-      .toolbar button.btn { width: 100%; }
+      .toolbar label { flex: 1 1 100%; min-width: 0; }
+      .toolbar select, .toolbar input { width: 100%; min-height: 48px; }
+      .toolbar button.btn { width: 100%; min-height: 48px; }
+      .segmented-ctrl { width: 100%; }
+      .segmented-ctrl button { flex: 1; min-height: 44px; }
       .prof-picker { grid-template-columns: repeat(2, 1fr); }
-      .sticky-context-banner { font-size: 0.92rem; padding: 8px 12px; letter-spacing: 0.04em; }
+      .sticky-context-banner { font-size: 0.86rem; padding: 8px 12px; letter-spacing: 0.04em; }
+
+      .pac-form-grid, .pac-actions-row { grid-template-columns: 1fr; }
+      .live-balance-grid { grid-template-columns: 1fr; gap: 8px; }
+      .desktop-only-table { display: none; }
+      .mobile-card-list { display: block; }
+
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal {
+        border-radius: 18px 18px 0 0;
+        border-bottom: none;
+        max-height: 88vh;
+        padding: 14px 16px calc(20px + env(safe-area-inset-bottom));
+      }
+      .modal-drag-handle { display: block; }
     }
 
     @media print {
-      header, .nav-shell, nav.tabs, .no-print { display: none !important; }
+      header, .nav-shell, nav.tabs, .mobile-bottom-nav, .mobile-more-backdrop, .no-print { display: none !important; }
       main { padding: 0; }
       .card { box-shadow: none; border: 1px solid #000; }
     }
@@ -665,65 +885,66 @@
     </div>
     <button class="btn-header-excel" onclick="exportAllUnitsToExcel()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Descargar Excel
-    </button>
-    <button type="button" class="mobile-nav-toggle" onclick="toggleMobileNav()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      Menú
+      Excel (.xlsx)
     </button>
   </div>
 </header>
 
 <div class="nav-shell">
   <nav class="tabs" id="main-nav-tabs">
-    <button class="active" onclick="showTab('inicio', this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      Inicio
-    </button>
-    <button onclick="showTab('cronogramas', this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      Cronogramas
-    </button>
-    <button onclick="showTab('resumen-mensual', this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-      Liquidación General
-    </button>
-    <button onclick="showTab('detalle-profesor', this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      Reporte por Profesor
-    </button>
-    <button onclick="showTab('pagos-cuenta', this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-      Registrar Pago
-    </button>
-    <button onclick="showTab('adelantos', this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 16 16 12 12 8"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-      Registrar Adelanto
-    </button>
-    <button onclick="showTab('reportes-unidad', this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="6" x2="9.01" y2="6"/><line x1="15" y1="6" x2="15.01" y2="6"/><line x1="9" y1="10" x2="9.01" y2="10"/><line x1="15" y1="10" x2="15.01" y2="10"/><line x1="9" y1="14" x2="9.01" y2="14"/><line x1="15" y1="14" x2="15.01" y2="14"/></svg>
-      Costos por Unidad
-    </button>
-    <button onclick="showTab('resumen-anual', this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-      Resumen Anual
-    </button>
-    <button onclick="showTab('profes', this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      Profes
-    </button>
-    <button onclick="showTab('config', this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      Valor Hora y Feriados
-    </button>
-    <button onclick="showTab('reemplazos', this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-      Reemplazos
-    </button>
+    <div class="nav-group">
+      <button class="active" onclick="showTab('inicio', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Inicio
+      </button>
+      <button onclick="showTab('cronogramas', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Cronogramas
+      </button>
+      <button onclick="showTab('pagos-cuenta', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Registrar Pago
+      </button>
+      <button onclick="showTab('adelantos', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 16 16 12 12 8"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Registrar Adelanto
+      </button>
+    </div>
+    <div class="nav-divider"></div>
+    <div class="nav-group">
+      <button onclick="showTab('resumen-mensual', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Liquidación General
+      </button>
+      <button onclick="showTab('detalle-profesor', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Reporte por Profesor
+      </button>
+      <button onclick="showTab('reportes-unidad', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="6" x2="9.01" y2="6"/><line x1="15" y1="6" x2="15.01" y2="6"/><line x1="9" y1="10" x2="9.01" y2="10"/><line x1="15" y1="10" x2="15.01" y2="10"/><line x1="9" y1="14" x2="9.01" y2="14"/><line x1="15" y1="14" x2="15.01" y2="14"/></svg>
+        Costos por Unidad
+      </button>
+      <button onclick="showTab('resumen-anual', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Resumen Anual
+      </button>
+      <button onclick="showTab('profes', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Profes
+      </button>
+      <button onclick="showTab('config', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Valor Hora y Feriados
+      </button>
+      <button onclick="showTab('reemplazos', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        Reemplazos
+      </button>
+    </div>
   </nav>
 </div>
 
-<div id="sticky-context-banner" class="sticky-context-banner">OCTUBRE 2026 - PROTEÍNA GYM · PROTEÍNA BOX</div>
+<div id="sticky-context-banner" class="sticky-context-banner">OCTUBRE 2026 • PROTEÍNA GYM · PROTEÍNA BOX</div>
 
 <main>
   <!-- ==================================================================== -->
@@ -734,8 +955,14 @@
 
     <div class="card">
       <div class="card-hdr">
-        <h2>Accesos Rápidos</h2>
-        <button class="btn btn-excel" onclick="exportAllUnitsToExcel()">Descargar Excel</button>
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Accesos Rápidos
+        </h2>
+        <button class="btn btn-excel" onclick="exportAllUnitsToExcel()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Descargar Excel
+        </button>
       </div>
       <div class="kpi-grid">
         <div class="kpi-card" style="cursor:pointer;border-top-color:var(--yellow-border)" onclick="openTabById('cronogramas')">
@@ -743,30 +970,30 @@
           <div class="val" style="font-size:1.2rem">Ver y Cargar Horarios</div>
           <div class="sub">1. Proteína Gym · 2. Proteína Box</div>
         </div>
-        <div class="kpi-card" style="cursor:pointer;border-top-color:#15803d" onclick="openTabById('resumen-mensual')">
-          <div class="lbl">2. Liquidación General</div>
+        <div class="kpi-card" style="cursor:pointer;border-top-color:#0284c7" onclick="openTabById('pagos-cuenta')">
+          <div class="lbl">2. Registrar Pago</div>
+          <div class="val" style="font-size:1.2rem">Pagos Parciales de Sueldo</div>
+          <div class="sub">Cantidad de pagos, valor y saldo</div>
+        </div>
+        <div class="kpi-card" style="cursor:pointer;border-top-color:var(--emerald)" onclick="openTabById('resumen-mensual')">
+          <div class="lbl">3. Liquidación General</div>
           <div class="val" style="font-size:1.2rem">Mensual, Semanal y Diario</div>
-          <div class="sub">Profesores, vendedores y costos por unidad</div>
+          <div class="sub">Profesores, vendedores y costos</div>
         </div>
         <div class="kpi-card" style="cursor:pointer;border-top-color:#1d4ed8" onclick="openTabById('detalle-profesor')">
-          <div class="lbl">3. Reporte por Profesor</div>
+          <div class="lbl">4. Reporte por Profesor</div>
           <div class="val" style="font-size:1.2rem">Detalle y Horarios Cubiertos</div>
-          <div class="sub">Horas, pagos y captura individual</div>
-        </div>
-        <div class="kpi-card" style="cursor:pointer;border-top-color:#0284c7" onclick="openTabById('pagos-cuenta')">
-          <div class="lbl">4. Registrar Pago</div>
-          <div class="val" style="font-size:1.2rem">Pagos Parciales de Sueldo</div>
-          <div class="sub">Cantidad de pagos, valor de cada uno y saldo</div>
+          <div class="sub">Captura PNG para enviar por WhatsApp</div>
         </div>
         <div class="kpi-card" style="cursor:pointer;border-top-color:#7c3aed" onclick="openTabById('adelantos')">
           <div class="lbl">5. Registrar Adelanto</div>
           <div class="val" style="font-size:1.2rem">Adelantos de Sueldo</div>
-          <div class="sub">Suma en mes actual y descuenta en mes adelantado</div>
+          <div class="sub">Suma en mes actual y descuenta en destino</div>
         </div>
-        <div class="kpi-card" style="cursor:pointer;border-top-color:#b45309" onclick="openTabById('profes')">
+        <div class="kpi-card" style="cursor:pointer;border-top-color:var(--amber)" onclick="openTabById('profes')">
           <div class="lbl">6. Profesores</div>
           <div class="val" style="font-size:1.2rem">Agregar o Editar Profes</div>
-          <div class="sub">Altas, bajas y cambio de nombre</div>
+          <div class="sub">Altas, bajas, tarifas y orden</div>
         </div>
       </div>
     </div>
@@ -785,81 +1012,110 @@
   <section id="view-cronogramas" class="view">
     <div class="card">
       <div class="card-hdr">
-        <h2>Gestión de Cronogramas Mensuales</h2>
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Gestión de Cronogramas Mensuales
+        </h2>
         <div class="toolbar" style="margin-bottom:0">
           <label><strong>Mes:</strong>
             <select id="sched-month" onchange="syncMonthSelect(this.value)"></select>
           </label>
-          <label><strong>Unidad:</strong>
-            <select id="sched-unit" onchange="renderSchedule()">
-              <option value="Proteína Gym">1. Proteína Gym</option>
-              <option value="Proteína Box">2. Proteína Box</option>
-            </select>
-          </label>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <strong style="font-size:0.86rem">Unidad:</strong>
+            <input type="hidden" id="sched-unit" value="Proteína Gym" />
+            <div class="segmented-ctrl" role="group" aria-label="Unidad">
+              <button type="button" id="seg-unit-gym" class="active" onclick="setSchedUnit('Proteína Gym')">1. Proteína Gym</button>
+              <button type="button" id="seg-unit-box" onclick="setSchedUnit('Proteína Box')">2. Proteína Box</button>
+            </div>
+          </div>
           <label><strong>Vista de Días:</strong>
             <select id="sched-week" onchange="renderSchedule()"></select>
           </label>
-          <button class="btn btn-camera" onclick="captureElementAsImage('schedule-capture-area', 'Cronograma_' + document.getElementById('sched-unit').value + '_' + currentMonthName)">📸 Captura</button>
-          <button class="btn btn-excel" onclick="exportAllUnitsToExcel()">📥 Descargar Excel</button>
+          <button class="btn btn-camera" onclick="captureElementAsImage('schedule-capture-area', 'Cronograma_' + document.getElementById('sched-unit').value + '_' + currentMonthName)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Captura
+          </button>
+          <button class="btn btn-excel" onclick="exportAllUnitsToExcel()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Excel
+          </button>
         </div>
       </div>
 
-      <!-- CARGA RÁPIDA DE TURNOS -->
-      <div style="background:var(--yellow-soft);border:2px solid var(--yellow-border);border-radius:10px;padding:14px 16px;margin-bottom:16px">
-        <div style="font-size:1.02rem;font-weight:800;color:var(--black);margin-bottom:10px">
-          Carga Rápida de Turnos
-        </div>
-        <div class="toolbar" style="margin-bottom:0">
-          <label><strong>Profesor:</strong>
-            <select id="bulk-prof"></select>
-          </label>
-          <label><strong>Día:</strong>
-            <select id="bulk-day" onchange="onBulkDayChange()"></select>
-          </label>
-          <label><strong>Desde:</strong>
-            <select id="bulk-start"></select>
-          </label>
-          <label><strong>Hasta:</strong>
-            <select id="bulk-end"></select>
-          </label>
-          <label><strong>Acción:</strong>
-            <select id="bulk-mode">
-              <option value="add">Sumar profesor</option>
-              <option value="replace">Dejar solo a este profesor</option>
-              <option value="remove">Quitar profesor</option>
-            </select>
-          </label>
-          <button class="btn btn-primary" onclick="applyBulkRange()">✅ Aplicar</button>
+      <!-- ACORDEÓN: CARGA RÁPIDA DE TURNOS (Colapsado por defecto para ahorrar espacio en celular) -->
+      <div class="accordion-box">
+        <button type="button" class="accordion-trigger" onclick="toggleAccordion('bulk-accordion-body', this)">
+          <span class="accordion-trigger-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Carga Rápida de Turnos
+          </span>
+          <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="bulk-accordion-body" class="accordion-body">
+          <div class="toolbar" style="margin-bottom:0">
+            <label><strong>Profesor:</strong>
+              <select id="bulk-prof"></select>
+            </label>
+            <label><strong>Día:</strong>
+              <select id="bulk-day" onchange="onBulkDayChange()"></select>
+            </label>
+            <label><strong>Desde:</strong>
+              <select id="bulk-start"></select>
+            </label>
+            <label><strong>Hasta:</strong>
+              <select id="bulk-end"></select>
+            </label>
+            <label><strong>Acción:</strong>
+              <select id="bulk-mode">
+                <option value="add">Sumar profesor</option>
+                <option value="replace">Dejar solo a este profesor</option>
+                <option value="remove">Quitar profesor</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" onclick="applyBulkRange()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Aplicar
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- FERIADOS NO TRABAJADOS (PAGAR HORAS NORMALES ×1 EN VEZ DE DOBLES ×2) -->
-      <div style="background:#eff6ff;border:2px solid #2563eb;border-radius:10px;padding:14px 16px;margin-bottom:16px">
-        <div style="font-size:1.02rem;font-weight:800;color:#1e3a8a;margin-bottom:4px">
-          🏳️ Feriado No Trabajado
+      <div class="accordion-box" style="border-color:#2563eb;background:#eff6ff">
+        <button type="button" class="accordion-trigger" style="background:#eff6ff;color:#1e3a8a" onclick="toggleAccordion('fn-sched-accordion-body', this)">
+          <span class="accordion-trigger-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            Feriado No Trabajado (Pago Normal ×1)
+          </span>
+          <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="fn-sched-accordion-body" class="accordion-body" style="border-top-color:rgba(37,99,235,0.25)">
+          <div style="font-size:0.84rem;color:#1e40af;margin-bottom:10px">
+            Si a un profesor le correspondía trabajar un feriado pero no fue por ser feriado.
+          </div>
+          <div class="toolbar" style="margin-bottom:8px">
+            <label><strong>Profesor:</strong>
+              <select id="fn-prof" onchange="onFeriadoNormalProfChange('sched')"></select>
+            </label>
+            <label><strong>Día Feriado:</strong>
+              <select id="fn-day" onchange="onFeriadoNormalInputChange('sched')"></select>
+            </label>
+            <label><strong>Unidad:</strong>
+              <select id="fn-unit" onchange="onFeriadoNormalInputChange('sched')">
+                <option value="Proteína Gym">1. Proteína Gym</option>
+                <option value="Proteína Box">2. Proteína Box</option>
+              </select>
+            </label>
+            <label><strong>Horas Normales (×1):</strong>
+              <input type="number" id="fn-hours" step="0.5" min="0.5" max="16" value="5" style="width:90px;background:#fff" />
+            </label>
+            <button class="btn btn-primary" style="background:#1d4ed8;color:#fff;border-color:#1e3a8a" onclick="saveFeriadoNormalRule('sched')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Pagar Normal (×1)
+            </button>
+          </div>
+          <div id="fn-list-cronograma" style="display:flex;gap:8px;flex-wrap:wrap"></div>
         </div>
-        <div style="font-size:0.84rem;color:#1e40af;margin-bottom:10px">
-          Si a un profesor le correspondía trabajar un feriado pero no fue por ser feriado.
-        </div>
-        <div class="toolbar" style="margin-bottom:8px">
-          <label><strong>Profesor:</strong>
-            <select id="fn-prof" onchange="onFeriadoNormalProfChange('sched')"></select>
-          </label>
-          <label><strong>Día Feriado:</strong>
-            <select id="fn-day" onchange="onFeriadoNormalInputChange('sched')"></select>
-          </label>
-          <label><strong>Unidad:</strong>
-            <select id="fn-unit" onchange="onFeriadoNormalInputChange('sched')">
-              <option value="Proteína Gym">1. Proteína Gym</option>
-              <option value="Proteína Box">2. Proteína Box</option>
-            </select>
-          </label>
-          <label><strong>Horas Normales (×1):</strong>
-            <input type="number" id="fn-hours" step="0.5" min="0.5" max="16" value="5" style="width:90px;background:#fff" />
-          </label>
-          <button class="btn btn-primary" style="background:#1d4ed8;color:#fff;border-color:#1e3a8a" onclick="saveFeriadoNormalRule('sched')">✅ Pagar Normal (×1)</button>
-        </div>
-        <div id="fn-list-cronograma" style="display:flex;gap:8px;flex-wrap:wrap"></div>
       </div>
 
       <div id="schedule-capture-area" style="background:#fff;padding:6px;border-radius:10px">
@@ -874,7 +1130,10 @@
   <section id="view-resumen-mensual" class="view">
     <div class="card">
       <div class="card-hdr">
-        <h2>Liquidación General (Mensual, Semanal y Diario)</h2>
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          Liquidación General (Mensual, Semanal y Diario)
+        </h2>
         <div class="toolbar no-print" style="margin-bottom:0">
           <label><strong>Mes:</strong>
             <select id="res-month" onchange="syncMonthSelect(this.value)"></select>
@@ -889,18 +1148,28 @@
           <label id="res-general-sub-wrap" style="display:none"><strong id="res-general-sub-lbl">Período:</strong>
             <select id="res-general-sub" onchange="renderResumenMensual()"></select>
           </label>
-          <button class="btn btn-camera" onclick="captureElementAsImage('general-liq-capture-area', 'Liquidacion_' + currentMonthName)">📸 Captura</button>
-          <button class="btn btn-excel" onclick="exportAllUnitsToExcel()">📥 Descargar Excel</button>
-          <button class="btn btn-amber" onclick="toggleCloseMonth()">🔒 Cerrar / Reabrir Mes</button>
+          <button class="btn btn-camera" onclick="captureElementAsImage('general-liq-capture-area', 'Liquidacion_' + currentMonthName)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Captura
+          </button>
+          <button class="btn btn-excel" onclick="exportAllUnitsToExcel()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Descargar Excel
+          </button>
+          <button class="btn btn-amber" onclick="toggleCloseMonth()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Cerrar / Reabrir Mes
+          </button>
         </div>
       </div>
 
       <!-- Acceso rápido para Feriados No Trabajados (Hora Normal ×1) desde Liquidación -->
-      <div class="no-print" style="background:#eff6ff;border:2px solid #2563eb;border-radius:10px;padding:12px 16px;margin-bottom:14px">
+      <div class="no-print" style="background:#eff6ff;border:1.5px solid #2563eb;border-radius:10px;padding:12px 16px;margin-bottom:14px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
           <div>
-            <div style="font-size:0.95rem;font-weight:800;color:#1e3a8a">
-              🏳️ Feriado No Trabajado (<span id="fn-liq-month-lbl"></span>)
+            <div style="font-size:0.95rem;font-weight:800;color:#1e3a8a;display:flex;align-items:center;gap:6px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              Feriado No Trabajado (<span id="fn-liq-month-lbl"></span>)
             </div>
             <div style="font-size:0.82rem;color:#1e40af">
               Si a un profesor le correspondía trabajar un feriado pero no fue por ser feriado.
@@ -914,7 +1183,10 @@
               <option value="Proteína Box">2. Proteína Box</option>
             </select>
             <input type="number" id="fn-liq-hours" step="0.5" min="0.5" max="16" value="5" placeholder="Hs" style="width:85px;background:#fff" />
-            <button class="btn btn-primary" style="background:#1d4ed8;color:#fff;border-color:#1e3a8a;padding:6px 12px;min-height:38px" onclick="saveFeriadoNormalRule('liq')">✅ Pagar Normal (×1)</button>
+            <button class="btn btn-primary" style="background:#1d4ed8;color:#fff;border-color:#1e3a8a;padding:6px 12px;min-height:38px" onclick="saveFeriadoNormalRule('liq')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Pagar Normal (×1)
+            </button>
           </div>
         </div>
         <div id="fn-list-liq" style="display:flex;gap:8px;flex-wrap:wrap"></div>
@@ -925,8 +1197,14 @@
 
         <!-- SUB-PESTAÑAS: PROFESORES (IZQUIERDA) Y VENDEDORES (DERECHA) -->
         <div class="subtabs no-print" role="tablist">
-          <button type="button" id="subtab-btn-profesores" class="subtab-btn active" onclick="switchLiqSubTab('profesores')">🏋️ PROFESORES</button>
-          <button type="button" id="subtab-btn-vendedores" class="subtab-btn" onclick="switchLiqSubTab('vendedores')">💼 VENDEDORES</button>
+          <button type="button" id="subtab-btn-profesores" class="subtab-btn active" onclick="switchLiqSubTab('profesores')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            PROFESORES
+          </button>
+          <button type="button" id="subtab-btn-vendedores" class="subtab-btn" onclick="switchLiqSubTab('vendedores')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            VENDEDORES
+          </button>
         </div>
 
         <div id="liq-panel-profesores">
@@ -938,16 +1216,16 @@
         <div id="liq-panel-vendedores" style="display:none">
           <div id="res-vendedores-section" style="margin-top:8px">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-              <h3 style="font-size:1.05rem;margin:0">2. 💼 Liquidación de Vendedores (% de Venta + Sueldo Fijo — Sin Conteo de Horas)</h3>
+              <h3 style="font-size:1.05rem;margin:0">2. Liquidación de Vendedores (% de Venta + Sueldo Fijo — Sin Conteo de Horas)</h3>
               <div class="no-print" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fefce8;border:1px solid #eab308;padding:8px 12px;border-radius:8px">
-                <strong style="font-size:0.84rem">➕ Agregar Vendedor:</strong>
+                <strong style="font-size:0.84rem">Agregar Vendedor:</strong>
                 <input type="text" id="quick-vend-name" placeholder="Nombre vendedor..." style="width:155px;min-height:36px;padding:4px 8px;background:#fff" />
                 <input type="number" id="quick-vend-pct" placeholder="% Venta (Ej: 5)" step="0.1" min="0" style="width:125px;min-height:36px;padding:4px 8px;background:#fff" />
                 <input type="number" id="quick-vend-fijo" placeholder="Sueldo Fijo ($)" step="1000" min="0" style="width:140px;min-height:36px;padding:4px 8px;background:#fff" />
-                <button class="btn btn-primary" style="padding:5px 12px;min-height:36px;font-size:0.82rem" onclick="addQuickVendedor()">➕ Crear Vendedor</button>
+                <button class="btn btn-primary" style="padding:5px 12px;min-height:36px;font-size:0.82rem" onclick="addQuickVendedor()">Crear Vendedor</button>
                 <span style="color:#a1a1aa">|</span>
                 <select id="quick-vend-existing" style="min-height:36px;padding:4px 8px;background:#fff"></select>
-                <button class="btn btn-outline" style="padding:5px 10px;min-height:36px;font-size:0.82rem" onclick="convertExistingProfToVendedor()">💼 Pasar a Vendedor</button>
+                <button class="btn btn-outline" style="padding:5px 10px;min-height:36px;font-size:0.82rem" onclick="convertExistingProfToVendedor()">Pasar a Vendedor</button>
               </div>
             </div>
             <div class="table-wrap compact-table" id="res-vendedores-table"></div>
@@ -966,7 +1244,10 @@
   <section id="view-detalle-profesor" class="view">
     <div class="card">
       <div class="card-hdr">
-        <h2>Reporte Individual por Profesor / Vendedor y Horarios Cubiertos</h2>
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Reporte Individual por Profesor / Vendedor y Horarios Cubiertos
+        </h2>
         <div class="toolbar no-print" style="margin-bottom:0">
           <label><strong>Mes:</strong>
             <select id="ind-month" onchange="syncMonthSelect(this.value)"></select>
@@ -984,21 +1265,28 @@
           <label id="ind-sub-wrap" style="display:none"><strong id="ind-sub-lbl">Seleccionar:</strong>
             <select id="ind-sub-select" onchange="renderIndividualDetail()"></select>
           </label>
-          <button class="btn btn-camera" onclick="captureIndividualDetail('png')">📸 Captura</button>
+          <button class="btn btn-camera" onclick="captureIndividualDetail('png')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Captura PNG
+          </button>
         </div>
       </div>
 
-      <!-- Carga rápida de Pago a Cuenta desde el Detalle Individual -->
-      <div class="no-print" style="background:#f0fdf4;border:2px solid #16a34a;border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-        <div style="font-size:0.95rem;font-weight:800;color:#14532d">
-          💵 Registrar Pago a Cuenta para este Profesor / Vendedor (<span id="ind-quick-prof-lbl"></span> — <span id="ind-quick-month-lbl"></span>):
+      <!-- Carga rápida de Pago a Cuenta desde el Detalle Individual (FUERA del área de captura PNG) -->
+      <div class="no-print" style="background:var(--emerald-soft);border:1.5px solid var(--emerald);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div style="font-size:0.94rem;font-weight:800;color:#14532d">
+          Registrar Pago a Cuenta para <span id="ind-quick-prof-lbl"></span> (<span id="ind-quick-month-lbl"></span>):
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <input type="number" id="ind-quick-pago-amount" placeholder="Monto ($) Ej: 250000" step="1000" min="0" style="min-width:225px;background:#fff" />
-          <button class="btn btn-success" onclick="addQuickPagoFromIndividual()">➕ Agregar Pago a Cuenta</button>
+          <button class="btn btn-success" onclick="addQuickPagoFromIndividual()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar Pago
+          </button>
         </div>
       </div>
 
+      <!-- ZONA DE CAPTURA PNG STRICTAMENTE AISLADA -->
       <div id="individual-capture-area" class="capture-box">
         <div id="res-individual-detail"></div>
       </div>
@@ -1006,57 +1294,77 @@
   </section>
 
   <!-- ==================================================================== -->
-  <!-- 4. SECTOR DE PAGOS A CUENTA (PAGOS PARCIALES DE SUELDO) -->
+  <!-- 5. REGISTRAR PAGO (PAGOS A CUENTA / PARCIALES DE SUELDO) -->
   <!-- ==================================================================== -->
   <section id="view-pagos-cuenta" class="view">
     <div class="card">
       <div class="card-hdr">
-        <h2>Registrar Pago (Pagos Parciales de Sueldos)</h2>
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Registrar Pago (Pagos Parciales de Sueldos)
+        </h2>
         <div class="toolbar" style="margin-bottom:0">
           <label><strong>Mes de Liquidación:</strong>
             <select id="pac-month" onchange="syncMonthSelect(this.value)"></select>
           </label>
-          <button class="btn btn-camera" onclick="captureElementAsImage('pac-capture-area', 'Pagos_A_Cuenta_' + currentMonthName)">📸 Captura</button>
+          <button class="btn btn-camera" onclick="captureElementAsImage('pac-capture-area', 'Pagos_A_Cuenta_' + currentMonthName)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Captura
+          </button>
         </div>
       </div>
 
-      <div style="background:var(--yellow-soft);border:2px solid var(--yellow-border);border-radius:10px;padding:16px;margin-bottom:18px">
-        <div style="font-size:1rem;font-weight:800;margin-bottom:10px">
-          Registrar Nuevo Pago a Cuenta (Ej: si el sueldo es $800.000 y se entregan $250.000, luego $136.000, etc.)
-        </div>
-        <div class="toolbar" style="margin-bottom:10px">
-          <label><strong>Profesor:</strong>
+      <!-- Zona ergonómica superior (Zona del pulgar en celular) -->
+      <div style="background:var(--surface);border:1.5px solid var(--border-strong);border-radius:12px;padding:16px;margin-bottom:18px">
+        <div class="pac-form-grid">
+          <label>
+            <span>Profesor / Vendedor:</span>
             <select id="pac-prof" onchange="updatePacHelperInfo()"></select>
           </label>
-          <label><strong>Monto de este Pago ($):</strong>
+          <label>
+            <span>Monto de este Pago ($):</span>
             <input type="number" id="pac-amount" placeholder="Ej: 250000" step="1000" min="0" />
           </label>
-          <button class="btn btn-primary" onclick="addPagoACuenta()">➕ Registrar Pago a Cuenta</button>
-          <button class="btn btn-outline" onclick="fillRemainingBalanceInPac()">⚡ Completar Saldo Restante</button>
         </div>
-        <div id="pac-helper-info" style="font-size:0.95rem;font-weight:700;background:#fff;padding:10px 14px;border-radius:8px;border:1px solid #d4d4d8"></div>
+
+        <!-- Tarjeta de Estado en Vivo (Live Balance Card) -->
+        <div id="pac-helper-info" class="live-balance-card"></div>
+
+        <div class="pac-actions-row">
+          <button type="button" class="btn btn-outline" onclick="fillRemainingBalanceInPac()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Completar Saldo Restante
+          </button>
+          <button type="button" class="btn btn-success" onclick="addPagoACuenta()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Registrar Pago
+          </button>
+        </div>
       </div>
 
       <div id="pac-capture-area" style="background:#fff;padding:8px;border-radius:10px">
-        <h3 style="font-size:1.05rem;margin-bottom:10px">1. Resumen de Pagos a Cuenta y Saldo Pendiente por Profesor (<span id="pac-summary-month-lbl"></span>)</h3>
-        <div class="table-wrap fit-table" id="pac-summary-table" style="margin-bottom:22px"></div>
+        <h3 style="font-size:1.05rem;margin-bottom:10px">1. Resumen de Pagos y Saldo Pendiente (<span id="pac-summary-month-lbl"></span>)</h3>
+        <div id="pac-summary-table" style="margin-bottom:22px"></div>
 
         <h3 style="font-size:1.05rem;margin-bottom:10px">2. Detalle de Cada Pago Registrado en <span id="pac-history-month-lbl"></span></h3>
-        <div class="table-wrap fit-table" id="pac-history-table"></div>
+        <div id="pac-history-table"></div>
       </div>
     </div>
   </section>
 
   <!-- ==================================================================== -->
-  <!-- 5. SECTOR DE ADELANTOS DE SUELDO -->
+  <!-- 6. REGISTRAR ADELANTO -->
   <!-- ==================================================================== -->
   <section id="view-adelantos" class="view">
     <div class="card">
       <div class="card-hdr">
-        <h2>Registrar Adelanto</h2>
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 16 16 12 12 8"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Registrar Adelanto
+        </h2>
       </div>
-      <div style="background:var(--yellow-soft);border:2px solid var(--yellow-border);border-radius:10px;padding:16px;margin-bottom:18px">
-        <div style="font-size:1rem;font-weight:800;margin-bottom:10px">
+      <div style="background:var(--yellow-soft);border:1.5px solid var(--yellow-border);border-radius:10px;padding:16px;margin-bottom:18px">
+        <div style="font-size:0.96rem;font-weight:800;margin-bottom:10px">
           Cargar Nuevo Adelanto (Se suma en el Mes Actual de entrega y se descuenta automáticamente en el Mes a Adelantar)
         </div>
         <div class="toolbar" style="margin-bottom:0">
@@ -1072,7 +1380,10 @@
           <label><strong>Monto del Adelanto ($):</strong>
             <input type="number" id="adv-amount" placeholder="Ej: 50000" step="1000" min="0" />
           </label>
-          <button class="btn btn-primary" onclick="addAdelanto()">➕ Registrar Adelanto</button>
+          <button class="btn btn-primary" onclick="addAdelanto()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Registrar Adelanto
+          </button>
         </div>
       </div>
 
@@ -1082,7 +1393,7 @@
   </section>
 
   <!-- ==================================================================== -->
-  <!-- 5. COSTOS POR UNIDAD -->
+  <!-- 7. COSTOS POR UNIDAD -->
   <!-- ==================================================================== -->
   <section id="view-reportes-unidad" class="view">
     <div class="card">
@@ -1092,7 +1403,10 @@
           <label><strong>Mes:</strong>
             <select id="rep-month" onchange="syncMonthSelect(this.value)"></select>
           </label>
-          <button class="btn btn-excel" onclick="exportAllUnitsToExcel()">📥 Descargar Excel</button>
+          <button class="btn btn-excel" onclick="exportAllUnitsToExcel()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Descargar Excel
+          </button>
         </div>
       </div>
       <div class="table-wrap" id="rep-unidad-table"></div>
@@ -1100,7 +1414,7 @@
   </section>
 
   <!-- ==================================================================== -->
-  <!-- 6. RESUMEN ANUAL -->
+  <!-- 8. RESUMEN ANUAL -->
   <!-- ==================================================================== -->
   <section id="view-resumen-anual" class="view">
     <div class="card">
@@ -1125,7 +1439,7 @@
   </section>
 
   <!-- ==================================================================== -->
-  <!-- 7. PROFES -->
+  <!-- 9. PROFES -->
   <!-- ==================================================================== -->
   <section id="view-profes" class="view">
     <div class="card">
@@ -1134,8 +1448,8 @@
         <div class="toolbar" style="margin-bottom:0">
           <input type="text" id="new-prof-name" placeholder="Nombre..." style="width:170px" />
           <select id="new-prof-mode" title="Modalidad de cobro">
-            <option value="hora">⏱️ Cobra por Hora</option>
-            <option value="vendedor">💼 Vendedor (% Venta + Fijo)</option>
+            <option value="hora">Cobra por Hora</option>
+            <option value="vendedor">Vendedor (% Venta + Fijo)</option>
           </select>
           <select id="new-prof-category" title="Categoría habitual">
             <option value="Proteína Gym">Categoría: 1. Proteína Gym</option>
@@ -1143,11 +1457,14 @@
           </select>
           <input type="number" id="new-prof-custom-rate" placeholder="Hora Esp. ($) Opcional" step="500" min="0" style="width:175px" title="Dejar vacío para usar el valor general de Gym/Box, o ingresar un monto si cobra distinto (ej: 18000)" />
           <select id="new-prof-liquida" title="¿Incluir en liquidación?">
-            <option value="si">💰 Sí sumar a liquidación</option>
-            <option value="no">🚫 No sumar</option>
+            <option value="si">Sí sumar a liquidación</option>
+            <option value="no">No sumar</option>
           </select>
           <input type="color" id="new-prof-color" value="#fde047" title="Elegir color" style="height:44px;width:58px;padding:2px;cursor:pointer" />
-          <button class="btn btn-primary" onclick="addNewProfesor()">➕ Agregar</button>
+          <button class="btn btn-primary" onclick="addNewProfesor()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar
+          </button>
         </div>
       </div>
       <div class="table-wrap" id="profes-table"></div>
@@ -1155,29 +1472,29 @@
   </section>
 
   <!-- ==================================================================== -->
-  <!-- 8. CONFIGURACIÓN Y FERIADOS -->
+  <!-- 10. CONFIGURACIÓN Y FERIADOS -->
   <!-- ==================================================================== -->
   <section id="view-config" class="view">
     <div class="card">
       <div class="card-hdr">
         <h2>Valor de la Hora por Unidad (Gym y Box)</h2>
       </div>
-      <div style="background:var(--yellow-soft);border:2px solid var(--yellow-border);border-radius:10px;padding:14px 16px;margin-bottom:16px">
-        <div style="font-size:0.95rem;font-weight:800;margin-bottom:10px">
-          💡 Cada hora trabajada en <strong>1. Proteína Gym</strong> se paga al Valor Hora Gym y cada hora trabajada en <strong>2. Proteína Box</strong> se paga al Valor Hora Box (incluso si un profe de Gym hace un reemplazo en Box).
+      <div style="background:var(--yellow-soft);border:1.5px solid var(--yellow-border);border-radius:10px;padding:14px 16px;margin-bottom:16px">
+        <div style="font-size:0.92rem;font-weight:700;margin-bottom:10px">
+          Cada hora trabajada en <strong>1. Proteína Gym</strong> se paga al Valor Hora Gym y cada hora trabajada en <strong>2. Proteína Box</strong> se paga al Valor Hora Box (incluso si un profe de Gym hace un reemplazo en Box).
         </div>
         <div class="toolbar" style="margin-bottom:0">
-          <label><strong>🏋️ Valor Hora 1. Proteína Gym ($):</strong>
+          <label><strong>Valor Hora 1. Proteína Gym ($):</strong>
             <input type="number" id="cfg-rate-gym" value="5000" step="500" onchange="updateHourlyRates()" />
           </label>
-          <span style="font-size:0.9rem;font-weight:800;color:#991b1b;background:#fee2e2;padding:10px 14px;border-radius:8px">
+          <span style="font-size:0.88rem;font-weight:800;color:var(--crimson-text);background:var(--crimson-soft);padding:10px 14px;border-radius:8px">
             Gym Doble (Dom/Feriados ×2): <span id="cfg-double-rate-gym">$10.000</span>
           </span>
 
-          <label><strong>🥊 Valor Hora 2. Proteína Box ($):</strong>
+          <label><strong>Valor Hora 2. Proteína Box ($):</strong>
             <input type="number" id="cfg-rate-box" value="5000" step="500" onchange="updateHourlyRates()" />
           </label>
-          <span style="font-size:0.9rem;font-weight:800;color:#065f46;background:#d1fae5;padding:10px 14px;border-radius:8px">
+          <span style="font-size:0.88rem;font-weight:800;color:var(--emerald-text);background:var(--emerald-soft);padding:10px 14px;border-radius:8px">
             Box Doble (Dom/Feriados ×2): <span id="cfg-double-rate-box">$10.000</span>
           </span>
         </div>
@@ -1191,7 +1508,7 @@
         <div class="toolbar" style="margin-bottom:0">
           <input type="date" id="new-fer-date" min="2026-10-01" max="2027-12-31" />
           <input type="text" id="new-fer-desc" placeholder="Nombre del feriado..." />
-          <button class="btn btn-primary" onclick="addFeriado()">➕ Agregar Feriado</button>
+          <button class="btn btn-primary" onclick="addFeriado()">Agregar Feriado</button>
         </div>
       </div>
       <div class="table-wrap" id="feriados-table"></div>
@@ -1199,7 +1516,7 @@
   </section>
 
   <!-- ==================================================================== -->
-  <!-- 9. HISTORIAL DE REEMPLAZOS -->
+  <!-- 11. HISTORIAL DE REEMPLAZOS -->
   <!-- ==================================================================== -->
   <section id="view-reemplazos" class="view">
     <div class="card">
@@ -1211,16 +1528,60 @@
   </section>
 </main>
 
-<!-- MODAL PARA ASIGNACIÓN DE HORARIO Y REEMPLAZO -->
+<!-- BARRA DE NAVEGACIÓN INFERIOR FIJA PARA CELULAR -->
+<nav class="mobile-bottom-nav no-print" id="mobile-bottom-nav">
+  <button type="button" data-tab="cronogramas" onclick="showTab('cronogramas')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Cronogramas</span>
+  </button>
+  <button type="button" data-tab="pagos-cuenta" onclick="showTab('pagos-cuenta')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    <span>Registrar Pago</span>
+  </button>
+  <button type="button" data-tab="resumen-mensual" onclick="showTab('resumen-mensual')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+    <span>Liquidación</span>
+  </button>
+  <button type="button" data-tab="more" onclick="toggleMobileMoreDrawer()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <span>Menú</span>
+  </button>
+</nav>
+
+<!-- DRAWER "MÁS / MENÚ" EN CELULAR CON TODAS LAS VISTAS -->
+<div class="mobile-more-backdrop no-print" id="mobile-more-backdrop" onclick="if(event.target===this) toggleMobileMoreDrawer(false)">
+  <div class="mobile-more-sheet">
+    <div class="mobile-more-header">
+      <span>Todas las Secciones</span>
+      <button type="button" class="btn btn-outline" style="min-height:36px;padding:4px 12px;background:#27272a;color:#fff;border-color:#3f3f46" onclick="toggleMobileMoreDrawer(false)">Cerrar</button>
+    </div>
+    <div class="mobile-more-list" id="mobile-more-list">
+      <button type="button" data-tab="inicio" onclick="showTab('inicio');toggleMobileMoreDrawer(false)">Inicio</button>
+      <button type="button" data-tab="cronogramas" onclick="showTab('cronogramas');toggleMobileMoreDrawer(false)">Cronogramas</button>
+      <button type="button" data-tab="pagos-cuenta" onclick="showTab('pagos-cuenta');toggleMobileMoreDrawer(false)">Registrar Pago</button>
+      <button type="button" data-tab="adelantos" onclick="showTab('adelantos');toggleMobileMoreDrawer(false)">Registrar Adelanto</button>
+      <button type="button" data-tab="resumen-mensual" onclick="showTab('resumen-mensual');toggleMobileMoreDrawer(false)">Liquidación General</button>
+      <button type="button" data-tab="detalle-profesor" onclick="showTab('detalle-profesor');toggleMobileMoreDrawer(false)">Reporte por Profesor</button>
+      <button type="button" data-tab="reportes-unidad" onclick="showTab('reportes-unidad');toggleMobileMoreDrawer(false)">Costos por Unidad</button>
+      <button type="button" data-tab="resumen-anual" onclick="showTab('resumen-anual');toggleMobileMoreDrawer(false)">Resumen Anual</button>
+      <button type="button" data-tab="profes" onclick="showTab('profes');toggleMobileMoreDrawer(false)">Profes</button>
+      <button type="button" data-tab="config" onclick="showTab('config');toggleMobileMoreDrawer(false)">Valor Hora y Feriados</button>
+      <button type="button" data-tab="reemplazos" onclick="showTab('reemplazos');toggleMobileMoreDrawer(false)">Reemplazos</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL / BOTTOM SHEET PARA ASIGNACIÓN DE HORARIO Y REEMPLAZO -->
 <div class="modal-backdrop" id="cell-modal">
   <div class="modal">
+    <div class="modal-drag-handle"></div>
     <h3 id="modal-title">Asignar Profesor</h3>
     <p id="modal-subtitle" style="font-size:0.92rem;color:var(--muted);margin-bottom:10px"></p>
 
     <div style="font-size:0.92rem;font-weight:800;margin-bottom:6px">Seleccione uno o varios profesores:</div>
     <div class="prof-picker" id="modal-prof-picker"></div>
 
-    <div style="background:var(--yellow-soft);border:2px solid var(--yellow-border);border-radius:8px;padding:10px;margin-top:10px">
+    <div style="background:var(--yellow-soft);border:1.5px solid var(--yellow-border);border-radius:8px;padding:10px;margin-top:10px">
       <label style="font-size:0.92rem;font-weight:800;color:var(--black);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
         <span>Repetir en este día hasta las:</span>
         <select id="modal-extend-end" style="background:#fff"></select>
@@ -1228,10 +1589,10 @@
     </div>
 
     <!-- Opción rápida en días feriados / dobles para pagar hora normal (×1) si no fue a trabajar por feriado -->
-    <div id="modal-feriado-normal-box" style="display:none;background:#eff6ff;border:2px solid #2563eb;border-radius:8px;padding:10px;margin-top:10px"></div>
+    <div id="modal-feriado-normal-box" style="display:none;background:#eff6ff;border:1.5px solid #2563eb;border-radius:8px;padding:10px;margin-top:10px"></div>
 
-    <div style="background:#f4f4f5;border:2px solid #d4d4d8;border-radius:8px;padding:10px;margin-top:10px">
-      <div style="font-size:0.92rem;font-weight:800;color:var(--black);margin-bottom:8px">🔄 ¿Es un Reemplazo?</div>
+    <div style="background:#f4f4f5;border:1.5px solid var(--border-strong);border-radius:8px;padding:10px;margin-top:10px">
+      <div style="font-size:0.92rem;font-weight:800;color:var(--black);margin-bottom:8px">¿Es un Reemplazo?</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <select id="repl-titular"><option value="">-- Profesor Titular --</option></select>
         <select id="repl-suplente"><option value="">-- Profesor Reemplazante --</option></select>
@@ -1240,7 +1601,10 @@
 
     <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
       <button class="btn btn-outline" onclick="closeCellModal()">Cancelar</button>
-      <button class="btn btn-success" onclick="saveCellModal()">💾 Guardar</button>
+      <button class="btn btn-success" onclick="saveCellModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Guardar
+      </button>
     </div>
   </div>
 </div>
@@ -1763,11 +2127,11 @@ function renderAdelantos() {
     <tr>
       <td class="center">${a.fecha}</td>
       <td>${renderChip(a.prof)}</td>
-      <td class="center"><span class="chip" style="background:#dcfce7;color:#166534">➕ Suma en: ${a.mesActual}</span></td>
-      <td class="center"><span class="chip" style="background:#fee2e2;color:#991b1b">➖ Descuenta en: ${a.mesAdelantar}</span></td>
+      <td class="center"><span class="chip" style="background:var(--emerald-soft);color:#166534">+ Suma en: ${a.mesActual}</span></td>
+      <td class="center"><span class="chip" style="background:var(--crimson-soft);color:var(--crimson-text)">- Descuenta en: ${a.mesAdelantar}</span></td>
       <td class="num"><strong>${formatMoney(a.monto)}</strong></td>
       <td class="center">
-        <button class="btn btn-danger" style="padding:4px 10px;font-size:0.78rem;min-height:34px" onclick="deleteAdelanto(${a.id})">🗑️ Quitar</button>
+        <button class="btn btn-danger" style="padding:4px 10px;font-size:0.78rem;min-height:36px" onclick="deleteAdelanto(${a.id})">Quitar</button>
       </td>
     </tr>
   `).join("");
@@ -1885,21 +2249,32 @@ function updatePacHelperInfo() {
   const restante = totalSueldo - pacObj.totalPaid;
 
   const listStr = pacObj.count > 0
-    ? pacObj.list.map((item, idx) => `Pago #${idx + 1}: ${formatMoney(item.monto)} (${item.fecha})`).join(" · ")
-    : "Ningún pago registrado aún";
+    ? pacObj.list.map((item, idx) => `#${idx + 1}: ${formatMoney(item.monto)} (${item.fecha})`).join(" · ")
+    : "Sin pagos registrados aún";
 
-  const noLiqTag = (pObj && pObj.noLiquida) ? ` <span class="chip" style="background:#fee2e2;color:#991b1b">🚫 No suma a liquidación</span>` : "";
+  const noLiqTag = (pObj && pObj.noLiquida) ? ` <span class="chip" style="background:var(--crimson-soft);color:var(--crimson-text)">No sumar</span>` : "";
 
   helperEl.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
-      <div>👤 <strong>${prof}</strong> (${currentMonthName})${noLiqTag}</div>
-      <div>💰 Total Sueldo a Pagar: <strong>${formatMoney(totalSueldo)}</strong></div>
-      <div>🔢 Cantidad de Pagos: <strong>${pacObj.count} ${pacObj.count === 1 ? 'pago' : 'pagos'}</strong></div>
-      <div style="color:#15803d">💵 Total Pagado a Cuenta: <strong>${formatMoney(pacObj.totalPaid)}</strong></div>
-      <div style="color:${restante > 0 ? '#991b1b' : '#166534'}">📌 Saldo Restante: <strong>${formatMoney(restante)}</strong></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <div style="font-size:0.94rem;font-weight:800;color:#fff">${prof} <span style="color:#a1a1aa;font-weight:600">(${currentMonthName})</span>${noLiqTag}</div>
+      <div style="font-size:0.8rem;color:#a1a1aa;font-weight:700">${pacObj.count} ${pacObj.count === 1 ? 'pago realizado' : 'pagos realizados'}</div>
     </div>
-    <div style="font-size:0.84rem;color:var(--muted);margin-top:6px">
-      Detalle de pagos hechos: <strong>${listStr}</strong>
+    <div class="live-balance-grid">
+      <div class="live-balance-metric">
+        <div class="m-lbl">Total a Pagar</div>
+        <div class="m-val" style="color:#fff">${formatMoney(totalSueldo)}</div>
+      </div>
+      <div class="live-balance-metric">
+        <div class="m-lbl">Pagado a Cuenta</div>
+        <div class="m-val" style="color:#86efac">${formatMoney(pacObj.totalPaid)}</div>
+      </div>
+      <div class="live-balance-metric" style="border-color:rgba(245,230,0,0.45)">
+        <div class="m-lbl">Saldo Restante</div>
+        <div class="m-val" style="color:var(--yellow)">${formatMoney(restante)}</div>
+      </div>
+    </div>
+    <div style="font-size:0.8rem;color:#a1a1aa;margin-top:10px">
+      Pagos: <strong style="color:#e4e4e7">${listStr}</strong>
     </div>
   `;
 }
@@ -1922,6 +2297,7 @@ function renderPagosACuenta() {
   let totalPaymentsCount = 0;
 
   let summaryRows = "";
+  let summaryMobileCards = "";
   Object.values(calc.byProf).forEach(p => {
     const nHs = p.gymNorm + p.boxNorm;
     const dHs = p.gymDob + p.boxDob;
@@ -1941,13 +2317,13 @@ function renderPagosACuenta() {
     totalPaymentsCount += pacObj.count;
 
     const paymentsChips = pacObj.count > 0
-      ? pacObj.list.map((item, idx) => `<span class="chip" style="background:#dcfce7;color:#14532d;margin:2px">Pago #${idx + 1} (${item.fecha.slice(0,5)}): ${formatMoney(item.monto)}</span>`).join(" ")
+      ? pacObj.list.map((item, idx) => `<span class="chip" style="background:var(--emerald-soft);color:#14532d;margin:2px">#${idx + 1} (${item.fecha.slice(0,5)}): ${formatMoney(item.monto)}</span>`).join(" ")
       : `<span style="color:var(--muted);font-size:0.82rem">Sin pagos aún</span>`;
 
     const statusBadge = remaining <= 0 && totalToPay > 0
-      ? `<span class="chip" style="background:#16a34a;color:#fff">✅ PAGADO COMPLETO</span>`
+      ? `<span class="chip" style="background:var(--emerald);color:#fff">PAGADO</span>`
       : (pacObj.count > 0
-          ? `<span class="chip" style="background:#fef08a;color:#854d0e">⏳ EN CUOTAS (${pacObj.count})</span>`
+          ? `<span class="chip" style="background:var(--amber-soft);color:var(--amber-text)">EN CUOTAS (${pacObj.count})</span>`
           : `<span class="chip" style="background:#f4f4f5;color:#52525b">PENDIENTE</span>`);
 
     summaryRows += `
@@ -1956,41 +2332,78 @@ function renderPagosACuenta() {
         <td class="num"><strong>${formatMoney(totalToPay)}</strong></td>
         <td class="center"><strong>${pacObj.count} ${pacObj.count === 1 ? 'pago' : 'pagos'}</strong></td>
         <td>${paymentsChips}</td>
-        <td class="num" style="color:#15803d;font-weight:800">${formatMoney(pacObj.totalPaid)}</td>
-        <td class="num" style="background:${remaining > 0 ? '#fef2f2' : '#f0fdf4'};color:${remaining > 0 ? '#991b1b' : '#166534'};font-weight:800">${formatMoney(remaining)}</td>
+        <td class="num" style="color:var(--emerald-text);font-weight:800">${formatMoney(pacObj.totalPaid)}</td>
+        <td class="num" style="background:${remaining > 0 ? 'var(--crimson-soft)' : 'var(--emerald-soft)'};color:${remaining > 0 ? 'var(--crimson-text)' : 'var(--emerald-text)'};font-weight:800">${formatMoney(remaining)}</td>
         <td class="center">${statusBadge}</td>
       </tr>
+    `;
+
+    summaryMobileCards += `
+      <div class="mobile-pay-card">
+        <div class="mobile-pay-card-top">
+          <div>${renderChip(p.name)}</div>
+          <div>${statusBadge}</div>
+        </div>
+        <div class="mobile-pay-metrics">
+          <div>
+            <div class="lbl">Sueldo</div>
+            <div class="val">${formatMoney(totalToPay)}</div>
+          </div>
+          <div>
+            <div class="lbl">Pagado (${pacObj.count})</div>
+            <div class="val" style="color:var(--emerald-text)">${formatMoney(pacObj.totalPaid)}</div>
+          </div>
+          <div>
+            <div class="lbl">Restante</div>
+            <div class="val" style="color:${remaining > 0 ? 'var(--crimson-text)' : 'var(--emerald-text)'}">${formatMoney(remaining)}</div>
+          </div>
+        </div>
+        <div style="font-size:0.8rem">${paymentsChips}</div>
+      </div>
     `;
   });
 
   document.getElementById("pac-summary-table").innerHTML = `
-    <table>
-      <thead>
-        <tr>
-          <th>Profesor</th>
-          <th>Total Sueldo ($)</th>
-          <th>Cant. Pagos</th>
-          <th>Detalle de Pagos</th>
-          <th>Pagado a Cuenta ($)</th>
-          <th>Saldo Restante ($)</th>
-          <th>Estado</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${summaryRows}
-      </tbody>
-      <tfoot>
-        <tr class="tot-row">
-          <td>TOTALES (${currentMonthName})</td>
-          <td class="num">${formatMoney(sumTotalToPay)}</td>
-          <td class="center">${totalPaymentsCount} pagos</td>
-          <td>—</td>
-          <td class="num">${formatMoney(sumTotalPaid)}</td>
-          <td class="num">${formatMoney(sumRemaining)}</td>
-          <td></td>
-        </tr>
-      </tfoot>
-    </table>
+    <div class="table-wrap fit-table desktop-only-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Profesor</th>
+            <th>Total Sueldo ($)</th>
+            <th>Cant. Pagos</th>
+            <th>Detalle de Pagos</th>
+            <th>Pagado a Cuenta ($)</th>
+            <th>Saldo Restante ($)</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${summaryRows}
+        </tbody>
+        <tfoot>
+          <tr class="tot-row">
+            <td>TOTALES (${currentMonthName})</td>
+            <td class="num">${formatMoney(sumTotalToPay)}</td>
+            <td class="center">${totalPaymentsCount} pagos</td>
+            <td>—</td>
+            <td class="num">${formatMoney(sumTotalPaid)}</td>
+            <td class="num">${formatMoney(sumRemaining)}</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="mobile-card-list">
+      ${summaryMobileCards}
+      <div class="mobile-pay-card" style="background:var(--yellow-soft);border-color:var(--black)">
+        <div style="font-weight:800;font-size:0.86rem;margin-bottom:6px">TOTALES (${currentMonthName})</div>
+        <div class="mobile-pay-metrics" style="background:#fff;margin-bottom:0">
+          <div><div class="lbl">Sueldos</div><div class="val">${formatMoney(sumTotalToPay)}</div></div>
+          <div><div class="lbl">Pagado (${totalPaymentsCount})</div><div class="val" style="color:var(--emerald-text)">${formatMoney(sumTotalPaid)}</div></div>
+          <div><div class="lbl">Restante</div><div class="val">${formatMoney(sumRemaining)}</div></div>
+        </div>
+      </div>
+    </div>
   `;
 
   // Tabla 2: Historial de cada pago individual registrado en el mes actual
@@ -2015,27 +2428,48 @@ function renderPagosACuenta() {
       <td class="center">${item.mes}</td>
       <td class="num"><strong>${formatMoney(item.monto)}</strong></td>
       <td class="center">
-        <button class="btn btn-danger" style="padding:4px 10px;font-size:0.78rem;min-height:34px" onclick="deletePagoACuenta(${item.id})">🗑️ Quitar</button>
+        <button class="btn btn-danger" style="padding:4px 10px;font-size:0.78rem;min-height:36px" onclick="deletePagoACuenta(${item.id})">Quitar</button>
       </td>
     </tr>
   `).join("");
 
+  const historyMobileCards = monthPayments.map(item => `
+    <div class="mobile-pay-card">
+      <div class="mobile-pay-card-top">
+        <div>${renderChip(item.prof)}</div>
+        <span class="chip" style="background:#e0f2fe;color:#0369a1">Pago #${item.numPago} de ${item.totalPagosProf}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--emerald-text)">${formatMoney(item.monto)}</div>
+          <div style="font-size:0.78rem;color:var(--muted)">${item.fecha} · ${item.mes}</div>
+        </div>
+        <button class="btn btn-danger" style="min-height:42px;padding:6px 14px;font-size:0.84rem" onclick="deletePagoACuenta(${item.id})">Quitar</button>
+      </div>
+    </div>
+  `).join("");
+
   document.getElementById("pac-history-table").innerHTML = `
-    <table>
-      <thead>
-        <tr>
-          <th>Fecha del Pago</th>
-          <th>Profesor</th>
-          <th>N° de Pago</th>
-          <th>Mes</th>
-          <th>Valor del Pago ($)</th>
-          <th>Acción</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${historyRows || `<tr><td colspan="6" class="center" style="color:var(--muted);padding:16px">No hay pagos a cuenta registrados en ${currentMonthName}.</td></tr>`}
-      </tbody>
-    </table>
+    <div class="table-wrap fit-table desktop-only-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha del Pago</th>
+            <th>Profesor</th>
+            <th>N° de Pago</th>
+            <th>Mes</th>
+            <th>Valor del Pago ($)</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${historyRows || `<tr><td colspan="6" class="center" style="color:var(--muted);padding:16px">No hay pagos a cuenta registrados en ${currentMonthName}.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+    <div class="mobile-card-list">
+      ${historyMobileCards || `<div class="mobile-pay-card center" style="color:var(--muted)">No hay pagos registrados en ${currentMonthName}.</div>`}
+    </div>
   `;
 }
 
@@ -2704,7 +3138,7 @@ function populateFeriadoNormalSelectors() {
     const ferObj = feriados.find(f => f.date === iso);
     if (ferObj) {
       if (firstFeriadoDay === null) firstFeriadoDay = String(d);
-      ferOptions += `<option value="${d}">⭐ ${dayName} ${ddStr} — ${ferObj.desc}</option>`;
+      ferOptions += `<option value="${d}">${dayName} (Feriado) ${ddStr} — ${ferObj.desc}</option>`;
     }
   }
 
@@ -2758,7 +3192,7 @@ function onFeriadoNormalInputChange(source) {
 function saveFeriadoNormalRule(source) {
   const m = MONTHS.find(x => x.name === currentMonthName);
   if (m && m.status === "LIQUIDADO") {
-    alert(`⚠️ El mes ${currentMonthName} está cerrado (LIQUIDADO). Reábralo primero para editar.`);
+    alert(`El mes ${currentMonthName} está cerrado (LIQUIDADO). Reábralo primero para editar.`);
     return;
   }
   const profEl = document.getElementById(source === "liq" ? "fn-liq-prof" : "fn-prof");
@@ -2833,8 +3267,8 @@ function renderFeriadoNormalLists() {
         const ddStr = `${String(r.day).padStart(2, "0")}/${String(m.month).padStart(2, "0")}`;
         return `
           <div style="display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #2563eb;border-radius:8px;padding:6px 10px;font-size:0.84rem;box-shadow:0 1px 2px rgba(0,0,0,0.05)">
-            <span>🏳️ <strong>${dayName} ${ddStr}</strong> · ${renderChip(r.prof)} · <strong>${Number(r.horas).toFixed(1)} hs NORMALES (×1)</strong> en ${r.unit}</span>
-            <button class="btn btn-danger" style="padding:2px 8px;font-size:0.74rem;min-height:26px" onclick="deleteFeriadoNormalRule(${r.id})" title="Quitar y volver a cálculo normal/doble">✕ Quitar</button>
+            <span><strong>${dayName} ${ddStr}</strong> · ${renderChip(r.prof)} · <strong>${Number(r.horas).toFixed(1)} hs NORMALES (×1)</strong> en ${r.unit}</span>
+            <button class="btn btn-danger" style="padding:2px 8px;font-size:0.74rem;min-height:26px" onclick="deleteFeriadoNormalRule(${r.id})" title="Quitar y volver a cálculo normal/doble">Quitar</button>
           </div>
         `;
       }).join("")
@@ -3060,7 +3494,7 @@ function populateBulkDayOptions() {
 function applyBulkRange() {
   const m = MONTHS.find(x => x.name === currentMonthName);
   if (m.status === "LIQUIDADO") {
-    alert(`⚠️ El mes ${currentMonthName} está cerrado (LIQUIDADO). Reábralo primero para editar.`);
+    alert(`El mes ${currentMonthName} está cerrado (LIQUIDADO). Reábralo primero para editar.`);
     return;
   }
   const uName = document.getElementById("sched-unit").value;
@@ -3182,7 +3616,7 @@ function renderHome() {
 
   const vendPct = totCost > 0 ? ((totVendCost / totCost) * 100).toFixed(1) + "%" : "0.0%";
   rowsHtml += `<tr style="background:#fefce8">
-    <td><strong>3. 💼 Vendedores (${vendCount} liquidables)</strong></td>
+    <td><strong>3. Vendedores (${vendCount} liquidables)</strong></td>
     <td class="center">% Venta + Fijo</td>
     <td class="center">—</td>
     <td class="center">—</td>
@@ -3259,7 +3693,7 @@ function renderSchedule() {
     const ddStr = `${String(d).padStart(2,"0")}/${String(m.month).padStart(2,"0")}`;
     const dayFnRules = feriadosNormalesLog.filter(r => r.monthName === mName && Number(r.day) === d && r.unit === uName);
     const fnHeaderHtml = dayFnRules.length > 0
-      ? `<div style="margin-top:4px;font-size:0.7rem;background:#dbeafe;color:#1e3a8a;padding:2px 5px;border-radius:4px;font-weight:800">🏳️ Normal ×1: ${dayFnRules.map(r => `${r.prof} (${r.horas}h)`).join(", ")}</div>`
+      ? `<div style="margin-top:4px;font-size:0.7rem;background:#dbeafe;color:#1e3a8a;padding:2px 5px;border-radius:4px;font-weight:800">Normal ×1: ${dayFnRules.map(r => `${r.prof} (${r.horas}h)`).join(", ")}</div>`
       : "";
     thDays += `<th style="background:${dbl?'#7c2d12':'#18181b'}">
       <div>${dayName}</div>
@@ -3322,7 +3756,7 @@ function renderModalFeriadoNormalBox() {
 
   box.style.display = "block";
   if (dayProfs.length === 0) {
-    box.innerHTML = `<div style="font-size:0.84rem;color:#1e3a8a;font-weight:700">🏳️ Día Feriado / Doble: Seleccione un profesor arriba para definir si cobra Doble (×2) o Normal (×1 por feriado no trabajado).</div>`;
+    box.innerHTML = `<div style="font-size:0.84rem;color:#1e3a8a;font-weight:700">Día Feriado / Doble: Seleccione un profesor arriba para definir si cobra Doble (×2) o Normal (×1 por feriado no trabajado).</div>`;
     return;
   }
 
@@ -3331,18 +3765,18 @@ function renderModalFeriadoNormalBox() {
     const hs = rule ? rule.horas : getSuggestedNormalHoursForProfDay(mName, uName, day, pName);
     if (rule) {
       return `<button type="button" class="btn" style="background:#1d4ed8;color:#fff;padding:6px 10px;font-size:0.8rem;min-height:34px" onclick="toggleFeriadoNormalInModal('${mName}','${uName}',${day},'${pName}')">
-        🏳️ ${pName}: Paga NORMAL ×1 (${hs} hs) — Click para volver a Doble ×2
+        ${pName}: Paga NORMAL ×1 (${hs} hs) — Click para volver a Doble ×2
       </button>`;
     } else {
       return `<button type="button" class="btn btn-outline" style="background:#fff;color:#991b1b;border-color:#dc2626;padding:6px 10px;font-size:0.8rem;min-height:34px" onclick="toggleFeriadoNormalInModal('${mName}','${uName}',${day},'${pName}')">
-        🔥 ${pName}: Paga DOBLE ×2 (${hs} hs) — Click si NO fue y cobra Normal ×1
+        ${pName}: Paga DOBLE ×2 (${hs} hs) — Click si NO fue y cobra Normal ×1
       </button>`;
     }
   }).join(" ");
 
   box.innerHTML = `
     <div style="font-size:0.86rem;font-weight:800;color:#1e3a8a;margin-bottom:6px">
-      🏳️ Pago en este Feriado / Domingo (toque un profesor si NO trabajó el feriado pero le corresponden sus horas normales ×1):
+      Pago en este Feriado / Domingo (toque un profesor si NO trabajó el feriado pero le corresponden sus horas normales ×1):
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap">${buttonsHtml}</div>
   `;
@@ -3351,7 +3785,7 @@ function renderModalFeriadoNormalBox() {
 function openCellModal(mName, uName, day, slotIdx) {
   const m = MONTHS.find(x => x.name === mName);
   if (m.status === "LIQUIDADO") {
-    alert(`⚠️ El mes ${mName} está cerrado (LIQUIDADO). Reábralo primero para hacer cambios.`);
+    alert(`El mes ${mName} está cerrado (LIQUIDADO). Reábralo primero para hacer cambios.`);
     return;
   }
   editingContext = { mName, uName, day, slotIdx };
@@ -3728,16 +4162,16 @@ function renderResumenMensual() {
       : "";
 
     const customRateTag = p.customRate > 0
-      ? `<div style="margin-top:2px"><span class="chip" style="background:#fef08a;color:#854d0e;font-size:0.7rem">⭐ ${formatMoney(p.customRate)}/h</span></div>`
+      ? `<div style="margin-top:2px"><span class="chip" style="background:#fef08a;color:#854d0e;font-size:0.7rem">Esp. ${formatMoney(p.customRate)}/h</span></div>`
       : "";
 
     const noSumarTag = p.noLiquida
-      ? `<div style="margin-top:2px"><span class="chip" style="background:#fee2e2;color:#991b1b;font-size:0.7rem">🚫 No sumar</span></div>`
+      ? `<div style="margin-top:2px"><span class="chip" style="background:#fee2e2;color:#991b1b;font-size:0.7rem">No sumar</span></div>`
       : "";
 
     const catBadge = (p.category === "Proteína Box"
-      ? `<span class="chip" style="background:#d1fae5;color:#065f46;font-size:0.72rem">🥊 Box</span>`
-      : `<span class="chip" style="background:#f4f4f5;color:#18181b;font-size:0.72rem">🏋️ Gym</span>`) + customRateTag + noSumarTag;
+      ? `<span class="chip" style="background:#d1fae5;color:#065f46;font-size:0.72rem">Box</span>`
+      : `<span class="chip" style="background:#f4f4f5;color:#18181b;font-size:0.72rem">Gym</span>`) + customRateTag + noSumarTag;
 
     rowsHtml += `<tr style="${p.noLiquida ? 'opacity:0.72;background:#fafafa' : ''}">
       <td class="sticky-col" style="${p.noLiquida ? 'background:#fafafa !important' : ''}">${renderChip(p.name)}</td>
@@ -3798,7 +4232,7 @@ function renderResumenMensual() {
     if (vendedoresProfs.length === 0) {
       vendTableContainer.innerHTML = `
         <div style="background:#f8fafc;border:1px dashed #94a3b8;border-radius:8px;padding:14px;text-align:center;color:#475569;font-size:0.9rem">
-          No hay vendedores cargados aún. Usá la barra superior <strong>"➕ Agregar Vendedor"</strong> o <strong>"💼 Pasar a Vendedor"</strong> para cargar vendedores con <strong>Cantidad Vendida ($) + % Comisión + Sueldo Fijo + Columna de Redondeo</strong>.
+          No hay vendedores cargados aún. Usá la barra superior <strong>"Agregar Vendedor"</strong> o <strong>"Pasar a Vendedor"</strong> para cargar vendedores con <strong>Cantidad Vendida ($) + % Comisión + Sueldo Fijo + Columna de Redondeo</strong>.
         </div>
       `;
     } else {
@@ -3827,7 +4261,7 @@ function renderResumenMensual() {
 
         const advColor = advObj.net > 0 ? "#166534" : (advObj.net < 0 ? "#991b1b" : "#52525b");
         const noSumarTag = vp.noLiquida
-          ? `<div style="margin-top:2px"><span class="chip" style="background:#fee2e2;color:#991b1b;font-size:0.7rem">🚫 No sumar</span></div>`
+          ? `<div style="margin-top:2px"><span class="chip" style="background:#fee2e2;color:#991b1b;font-size:0.7rem">No sumar</span></div>`
           : "";
 
         vendRowsHtml += `
@@ -3835,7 +4269,7 @@ function renderResumenMensual() {
             <td class="sticky-col" style="${vp.noLiquida ? 'background:#fafafa !important' : ''}">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap">
                 ${renderChip(vp.name)}
-                <button class="btn btn-outline no-print" style="padding:2px 6px;min-height:26px;font-size:0.7rem" title="Volver a modalidad por hora" onclick="toggleProfVendedorByName('${safeNameJs}')">⏱️ Hora</button>
+                <button class="btn btn-outline no-print" style="padding:2px 6px;min-height:26px;font-size:0.7rem" title="Volver a modalidad por hora" onclick="toggleProfVendedorByName('${safeNameJs}')">A Hora</button>
               </div>
               ${noSumarTag}
             </td>
@@ -3870,8 +4304,8 @@ function renderResumenMensual() {
                   style="width:102px;min-height:34px;padding:3px 6px;text-align:right;font-weight:800;font-size:0.86rem;background:#fff;border-color:#ca8a04"
                   oninput="updateVendedorLiveData('${safeNameJs}', 'redondeado', this.value, false)"
                   onchange="updateVendedorLiveData('${safeNameJs}', 'redondeado', this.value, true)" />
-                <button class="btn btn-outline no-print" style="padding:2px 6px;min-height:28px;font-size:0.72rem;background:#fef08a" title="Redondear automáticamente" onclick="autoRoundVendedor('${safeNameJs}')">≈</button>
-                ${vc.hasRedondeo ? `<button class="btn btn-outline no-print" style="padding:2px 5px;min-height:28px;font-size:0.72rem" title="Usar total exacto sin redondeo" onclick="clearRoundVendedor('${safeNameJs}')">✕</button>` : ''}
+                <button class="btn btn-outline no-print" style="padding:2px 6px;min-height:28px;font-size:0.72rem;background:#fef08a" title="Redondear automáticamente" onclick="autoRoundVendedor('${safeNameJs}')">Red.</button>
+                ${vc.hasRedondeo ? `<button class="btn btn-outline no-print" style="padding:2px 5px;min-height:28px;font-size:0.72rem" title="Usar total exacto sin redondeo" onclick="clearRoundVendedor('${safeNameJs}')">Quitar</button>` : ''}
               </div>
               <div id="vend-fmt-red-${safeId}" style="font-size:0.7rem;font-weight:700;color:#854d0e;margin-top:2px">
                 ${vc.hasRedondeo ? `Red.: ${formatMoney(vc.totalRedondeado)}` : `Sin red.`}
@@ -3965,7 +4399,7 @@ function renderResumenMensual() {
 
   const vendPctLiq = totUnitsPlusVend > 0 ? ((totVendRedondeado / totUnitsPlusVend) * 100).toFixed(1) + "%" : "0.0%";
   unitRowsHtml += `<tr style="background:#fefce8">
-    <td><strong>3. 💼 Vendedores (${vendedoresProfs.filter(v => !v.noLiquida).length} liquidables)</strong></td>
+    <td><strong>3. Vendedores (${vendedoresProfs.filter(v => !v.noLiquida).length} liquidables)</strong></td>
     <td class="center">% Venta + Fijo</td>
     <td class="center">—</td>
     <td class="center">—</td>
@@ -4076,7 +4510,7 @@ function renderIndividualDetail() {
           <td>Entrega a cuenta (${currentMonthName})</td>
           <td class="num" style="color:#15803d;font-weight:800">${formatMoney(it.monto)}</td>
           <td class="center no-print">
-            <button class="btn btn-danger" style="padding:2px 8px;font-size:0.75rem;min-height:28px" onclick="deletePagoACuenta(${it.id})">🗑️ Quitar</button>
+            <button class="btn btn-danger" style="padding:2px 8px;font-size:0.75rem;min-height:28px" onclick="deletePagoACuenta(${it.id})">Quitar</button>
           </td>
         </tr>
       `).join("")
@@ -4087,8 +4521,8 @@ function renderIndividualDetail() {
     const vc = p.vendedorCalc || getVendedorMonthCalc(profName, currentMonthName);
     const advColor = advObj.net > 0 ? "#166534" : (advObj.net < 0 ? "#991b1b" : "#52525b");
     const noLiqBadge = p.noLiquida
-      ? ` · <span class="chip" style="background:#fee2e2;color:#991b1b">🚫 NO SUMAR</span>`
-      : ` · Modalidad: <strong style="color:#fff">💼 VENDEDOR (% Venta + Sueldo Fijo)</strong>`;
+      ? ` · <span class="chip" style="background:#fee2e2;color:#991b1b">NO SUMAR</span>`
+      : ` · Modalidad: <strong style="color:#fff">VENDEDOR (% Venta + Sueldo Fijo)</strong>`;
 
     document.getElementById("res-individual-detail").innerHTML = `
       <div class="capture-header">
@@ -4141,7 +4575,7 @@ function renderIndividualDetail() {
         </table>
       </div>
 
-      <h4 style="font-size:0.98rem;font-weight:800;margin-bottom:8px">💵 Registro de Pagos a Cuenta — ${profName} (${currentMonthName}: ${pacObj.count} ${pacObj.count === 1 ? 'pago registrado' : 'pagos registrados'})</h4>
+      <h4 style="font-size:0.98rem;font-weight:800;margin-bottom:8px">Registro de Pagos a Cuenta — ${profName} (${currentMonthName}: ${pacObj.count} ${pacObj.count === 1 ? 'pago registrado' : 'pagos registrados'})</h4>
       <div class="table-wrap">
         <table>
           <thead>
@@ -4225,14 +4659,14 @@ function renderIndividualDetail() {
         const ranges = getGroupedTimeRanges(slotsWorked);
         const rangesText = ranges.length > 0
           ? ranges.map(rg => `<span class="chip" style="background:#dbeafe;color:#1e3a8a">${rg.text} (${rg.hs.toFixed(1)}h)</span>`).join(" ")
-          : `<span class="chip" style="background:#dbeafe;color:#1e3a8a">🏳️ Feriado No Trabajado (Reconoce ${dayHs.toFixed(1)}h normales)</span>`;
+          : `<span class="chip" style="background:#dbeafe;color:#1e3a8a">Feriado No Trabajado (Reconoce ${dayHs.toFixed(1)}h normales)</span>`;
 
         coveredRows.push(`
           <tr style="background:#eff6ff">
             <td class="center"><strong>${dayName} ${ddStr}</strong></td>
             <td><strong>${uIdx+1}. ${u}</strong> <span style="font-size:0.75rem;color:var(--muted)">(${formatMoney(unitRate)}/h)</span></td>
             <td>${rangesText}</td>
-            <td class="center"><span class="badge-normal" style="background:#dbeafe;color:#1e3a8a">🏳️ FERIADO NORMAL ×1</span></td>
+            <td class="center"><span class="badge-normal" style="background:#dbeafe;color:#1e3a8a">FERIADO NORMAL ×1</span></td>
             <td class="num"><strong>${dayHs.toFixed(1)} hs</strong></td>
             <td class="num"><strong>${p.noLiquida ? '$0 (No sumar)' : formatMoney(dayPay)}</strong></td>
           </tr>
@@ -4269,16 +4703,16 @@ function renderIndividualDetail() {
 
     advRowHtml = `
       <tr>
-        <td colspan="5"><strong>💸 Adelantos (${advDetailText})</strong></td>
+        <td colspan="5"><strong>Adelantos (${advDetailText})</strong></td>
         <td colspan="2" class="center">Ajuste por Adelanto</td>
         <td class="num" style="font-weight:800;color:${advColor}">${formatSignedMoney(advObj.net)}</td>
       </tr>
     `;
   }
 
-  const customHeaderNote = p.customRate > 0 ? ` · <span class="chip" style="background:#fef08a;color:#854d0e">⭐ Valor Hora Especial: ${formatMoney(p.customRate)}/h</span>` : "";
+  const customHeaderNote = p.customRate > 0 ? ` · <span class="chip" style="background:#fef08a;color:#854d0e">Valor Hora Especial: ${formatMoney(p.customRate)}/h</span>` : "";
   const noLiqHeaderBadge = p.noLiquida
-    ? ` · <span class="chip" style="background:#fee2e2;color:#991b1b">🚫 NO SUMAR</span>`
+    ? ` · <span class="chip" style="background:#fee2e2;color:#991b1b">NO SUMAR</span>`
     : ` · Categoría: <strong style="color:#fff">${p.category || 'Proteína Gym'}</strong>${customHeaderNote}`;
 
   document.getElementById("res-individual-detail").innerHTML = `
@@ -4336,7 +4770,7 @@ function renderIndividualDetail() {
       </table>
     </div>
 
-    <h4 style="font-size:0.98rem;font-weight:800;margin-bottom:8px">💵 Registro de Pagos a Cuenta — ${profName} (${currentMonthName}: ${pacObj.count} ${pacObj.count === 1 ? 'pago registrado' : 'pagos registrados'})</h4>
+    <h4 style="font-size:0.98rem;font-weight:800;margin-bottom:8px">Registro de Pagos a Cuenta — ${profName} (${currentMonthName}: ${pacObj.count} ${pacObj.count === 1 ? 'pago registrado' : 'pagos registrados'})</h4>
     <div class="table-wrap" style="margin-bottom:18px">
       <table>
         <thead>
@@ -4366,7 +4800,7 @@ function renderIndividualDetail() {
       </table>
     </div>
 
-    <h4 style="font-size:0.98rem;font-weight:800;margin-bottom:8px">📅 Cronograma de Días y Horarios Cubiertos por ${profName} (${periodTitle})</h4>
+    <h4 style="font-size:0.98rem;font-weight:800;margin-bottom:8px">Cronograma de Días y Horarios Cubiertos por ${profName} (${periodTitle})</h4>
     <div class="table-wrap">
       <table>
         <thead>
@@ -4408,8 +4842,8 @@ function renderReportesPorUnidad() {
       bN += p.boxNorm; bD += p.boxDob; bC += cBox;
     }
 
-    const noLiqBadge = p.noLiquida ? ` <span class="chip" style="background:#fee2e2;color:#991b1b;font-size:0.72rem">🚫 No sumar</span>` : "";
-    const customBadge = p.customRate > 0 ? ` <span class="chip" style="background:#fef08a;color:#854d0e;font-size:0.72rem">⭐ ${formatMoney(p.customRate)}/h</span>` : "";
+    const noLiqBadge = p.noLiquida ? ` <span class="chip" style="background:#fee2e2;color:#991b1b;font-size:0.72rem">No sumar</span>` : "";
+    const customBadge = p.customRate > 0 ? ` <span class="chip" style="background:#fef08a;color:#854d0e;font-size:0.72rem">Esp. ${formatMoney(p.customRate)}/h</span>` : "";
 
     rows += `<tr style="${p.noLiquida ? 'opacity:0.7;background:#fafafa' : ''}">
       <td>${renderChip(p.name)}${customBadge}${noLiqBadge}</td>
@@ -4519,7 +4953,7 @@ function renderResumenAnual() {
 
   let pRows = "";
   profesores.forEach(p => {
-    const noLiqTag = p.noLiquida ? ` <span class="chip" style="background:#fee2e2;color:#991b1b;font-size:0.68rem">🚫 No sumar</span>` : "";
+    const noLiqTag = p.noLiquida ? ` <span class="chip" style="background:#fee2e2;color:#991b1b;font-size:0.68rem">No sumar</span>` : "";
 
     const monthCells = yearSlots.map(slot => {
       if (!slot.calc) {
@@ -4670,7 +5104,7 @@ function renderProfes() {
            <input type="number" value="${p.customRate && p.customRate > 0 ? p.customRate : ''}" placeholder="General (${formatMoney(isBox ? calc.rateBox : calc.rateGym)})" step="500" min="0"
              style="width:145px;min-height:36px;padding:4px 8px;text-align:right;font-weight:700;background:${p.customRate > 0 ? '#fefce8' : '#fff'};border-color:${p.customRate > 0 ? '#ca8a04' : '#d4d4d8'}"
              onchange="updateProfCustomRate(${idx}, this.value)" />
-           ${p.customRate > 0 ? `<span class="chip" style="background:#fef08a;color:#854d0e;font-size:0.74rem">⭐ ${formatMoney(p.customRate)}/h</span>` : `<span style="font-size:0.75rem;color:var(--muted)">Usa general</span>`}
+           ${p.customRate > 0 ? `<span class="chip" style="background:#fef08a;color:#854d0e;font-size:0.74rem">Esp. ${formatMoney(p.customRate)}/h</span>` : `<span style="font-size:0.75rem;color:var(--muted)">Usa general</span>`}
          </div>`;
 
     const orderSelectOpts = profesores.map((_, posIdx) =>
@@ -4683,31 +5117,31 @@ function renderProfes() {
           <select title="Posición en las listas desplegables" style="min-height:34px;padding:3px 6px;font-weight:800;font-size:0.85rem;width:64px" onchange="setProfesorOrder(${idx}, parseInt(this.value, 10))">
             ${orderSelectOpts}
           </select>
-          <button class="btn btn-outline" title="Subir en la lista" style="padding:4px 8px;min-height:34px;font-size:0.85rem" ${idx === 0 ? 'disabled style="padding:4px 8px;min-height:34px;font-size:0.85rem;opacity:0.35;cursor:not-allowed"' : ''} onclick="moveProfesorOrder(${idx}, -1)">⬆️</button>
-          <button class="btn btn-outline" title="Bajar en la lista" style="padding:4px 8px;min-height:34px;font-size:0.85rem" ${idx === profesores.length - 1 ? 'disabled style="padding:4px 8px;min-height:34px;font-size:0.85rem;opacity:0.35;cursor:not-allowed"' : ''} onclick="moveProfesorOrder(${idx}, 1)">⬇️</button>
+          <button class="btn btn-outline" title="Subir en la lista" style="padding:4px 8px;min-height:34px;font-size:0.85rem" ${idx === 0 ? 'disabled style="padding:4px 8px;min-height:34px;font-size:0.85rem;opacity:0.35;cursor:not-allowed"' : ''} onclick="moveProfesorOrder(${idx}, -1)">Subir</button>
+          <button class="btn btn-outline" title="Bajar en la lista" style="padding:4px 8px;min-height:34px;font-size:0.85rem" ${idx === profesores.length - 1 ? 'disabled style="padding:4px 8px;min-height:34px;font-size:0.85rem;opacity:0.35;cursor:not-allowed"' : ''} onclick="moveProfesorOrder(${idx}, 1)">Bajar</button>
         </div>
       </td>
       <td>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
           <strong>${p.name}</strong>
-          <button class="btn btn-outline" style="padding:5px 10px;font-size:0.82rem;min-height:36px" onclick="renameProfesor(${idx})">✏️ Cambiar Nombre</button>
+          <button class="btn btn-outline" style="padding:5px 10px;font-size:0.82rem;min-height:36px" onclick="renameProfesor(${idx})">Renombrar</button>
         </div>
       </td>
       <td class="center">${renderChip(p.name)}</td>
       <td class="center">
         <button class="btn btn-outline" style="padding:5px 10px;font-size:0.82rem;min-height:36px;background:${isVend?'#fef08a':'#f4f4f5'};color:${isVend?'#854d0e':'#18181b'};border-color:${isVend?'#ca8a04':'#a1a1aa'}" onclick="toggleProfVendedor(${idx})">
-          ${isVend ? '💼 Vendedor (% + Fijo)' : '⏱️ Cobra por Hora'}
+          ${isVend ? 'Vendedor (% + Fijo)' : 'Cobra por Hora'}
         </button>
       </td>
       <td class="center">
         <button class="btn btn-outline" style="padding:5px 12px;font-size:0.82rem;min-height:36px;background:${isBox?'#d1fae5':'#f4f4f5'};color:${isBox?'#065f46':'#18181b'};border-color:${isBox?'#059669':'#a1a1aa'}" onclick="toggleProfCategory(${idx})">
-          ${isBox ? '🥊 2. Proteína Box' : '🏋️ 1. Proteína Gym'}
+          ${isBox ? '2. Proteína Box' : '1. Proteína Gym'}
         </button>
       </td>
       <td class="center">${rateOrVendConfigHtml}</td>
       <td class="center">
         <button class="btn ${p.noLiquida?'btn-danger':'btn-success'}" style="padding:5px 12px;font-size:0.82rem;min-height:36px" onclick="toggleProfNoLiquida(${idx})">
-          ${p.noLiquida ? '🚫 No sumar' : '💰 Sí sumar a liquidación'}
+          ${p.noLiquida ? 'No sumar' : 'Sí sumar'}
         </button>
       </td>
       <td class="center">
@@ -4768,7 +5202,7 @@ function renameProfesor(idx) {
   if (!newName || newName === oldName) return;
 
   if (profesores.some((p, i) => i !== idx && p.name.toLowerCase() === newName.toLowerCase())) {
-    alert("⚠️ Ya existe otro profesor con ese nombre.");
+    alert("Ya existe otro profesor con ese nombre.");
     return;
   }
 
@@ -4822,7 +5256,7 @@ function addNewProfesor() {
   const name = nameInput.value.trim();
   if (!name) { alert("Ingrese el nombre del profesor o vendedor."); return; }
   if (profesores.some(p => p.name.toLowerCase() === name.toLowerCase())) {
-    alert("⚠️ Ya existe una persona con ese nombre.");
+    alert("Ya existe una persona con ese nombre.");
     return;
   }
   const customRateVal = customRateInput && Number(customRateInput.value) > 0 ? Number(customRateInput.value) : null;
@@ -4909,7 +5343,7 @@ function renderConfigAndFeriados() {
       <td class="num">${formatMoney(c.rateBox)} <span style="font-size:0.75rem;color:var(--muted)">(×2: ${formatMoney(c.rateBox*2)})</span></td>
       <td class="num">${(n+d).toFixed(1)} hs</td>
       <td class="num"><strong>${formatMoney(cost)}</strong></td>
-      <td class="center"><button class="btn btn-outline" style="padding:4px 10px;font-size:0.8rem;min-height:36px" onclick="toggleCloseMonthByIndex(${idx})">${m.status==='ABIERTO'?'🔒 Cerrar Mes':'🔓 Reabrir'}</button></td>
+      <td class="center"><button class="btn btn-outline" style="padding:4px 10px;font-size:0.8rem;min-height:36px" onclick="toggleCloseMonthByIndex(${idx})">${m.status==='ABIERTO'?'Cerrar Mes':'Reabrir'}</button></td>
     </tr>`;
   }).join("");
 
@@ -5008,19 +5442,63 @@ function updateStickyContextBanner() {
   banner.textContent = text;
 }
 
-function toggleMobileNav() {
-  const nav = document.getElementById("main-nav-tabs");
-  if (nav) nav.classList.toggle("open");
+function setSchedUnit(uName) {
+  const input = document.getElementById("sched-unit");
+  if (input) input.value = uName;
+  const gBtn = document.getElementById("seg-unit-gym");
+  const bBtn = document.getElementById("seg-unit-box");
+  if (gBtn) gBtn.classList.toggle("active", uName === "Proteína Gym");
+  if (bBtn) bBtn.classList.toggle("active", uName === "Proteína Box");
+  renderSchedule();
+}
+
+function toggleAccordion(bodyId, triggerBtn) {
+  const body = document.getElementById(bodyId);
+  if (!body) return;
+  const isOpen = body.classList.toggle("open");
+  if (triggerBtn) {
+    const chev = triggerBtn.querySelector(".acc-chevron");
+    if (chev) chev.style.transform = isOpen ? "rotate(180deg)" : "rotate(0deg)";
+  }
+}
+
+function toggleMobileMoreDrawer(forceState) {
+  const bd = document.getElementById("mobile-more-backdrop");
+  if (!bd) return;
+  if (typeof forceState === "boolean") {
+    bd.classList.toggle("open", forceState);
+  } else {
+    bd.classList.toggle("open");
+  }
 }
 
 function showTab(tabId, btnEl) {
   activeTabId = tabId;
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-  document.getElementById("view-" + tabId).classList.add("active");
-  document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
-  if (btnEl) btnEl.classList.add("active");
-  const nav = document.getElementById("main-nav-tabs");
-  if (nav) nav.classList.remove("open");
+  const targetView = document.getElementById("view-" + tabId);
+  if (targetView) targetView.classList.add("active");
+
+  document.querySelectorAll("nav.tabs button").forEach(b => {
+    const isMatch = btnEl ? b === btnEl : (b.getAttribute("onclick") || "").includes(`'${tabId}'`);
+    b.classList.toggle("active", isMatch);
+  });
+
+  // Sync mobile bottom nav active state
+  const primaryMobileTabs = ["cronogramas", "pagos-cuenta", "resumen-mensual"];
+  document.querySelectorAll("#mobile-bottom-nav button").forEach(b => {
+    const t = b.getAttribute("data-tab");
+    if (t === "more") {
+      b.classList.toggle("active", !primaryMobileTabs.includes(tabId));
+    } else {
+      b.classList.toggle("active", t === tabId);
+    }
+  });
+
+  // Sync mobile drawer active state
+  document.querySelectorAll("#mobile-more-list button").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
+  });
+
   if (tabId === "detalle-profesor") renderIndividualDetail();
   if (tabId === "resumen-mensual") renderResumenMensual();
   updateStickyContextBanner();
