@@ -1677,6 +1677,10 @@ let profesores = [
   { name: "Yamila", status: "Activo", category: "Proteína Box", noLiquida: false, customRate: null, isVendedor: false, vendedorPorcentaje: 0, vendedorSueldoFijo: 0, bg: "#FED7AA", fg: "#9A3412" }
 ];
 
+function sortProfesoresAlphabetically() {
+  profesores.sort((a, b) => a.name.localeCompare(b.name, "es", { sensitivity: "base" }));
+}
+
 function normalizeProfesoresList(list) {
   const cleaned = list
     .filter(p => p && p.name && p.name.toLowerCase() !== "santi plani")
@@ -1701,8 +1705,11 @@ function normalizeProfesoresList(list) {
   if (!cleaned.some(p => p.name.toLowerCase() === "yamila")) {
     cleaned.push({ name: "Yamila", status: "Activo", category: "Proteína Box", noLiquida: false, customRate: null, isVendedor: false, vendedorPorcentaje: 0, vendedorSueldoFijo: 0, bg: "#FED7AA", fg: "#9A3412" });
   }
+  cleaned.sort((a, b) => a.name.localeCompare(b.name, "es", { sensitivity: "base" }));
   return cleaned;
 }
+
+sortProfesoresAlphabetically();
 
 let feriados = [
   { date: "2026-10-12", desc: "Día del Respeto a la Diversidad Cultural" },
@@ -3116,8 +3123,8 @@ function populateFeriadoNormalSelectors() {
   const m = MONTHS.find(x => x.name === currentMonthName);
   if (!m) return;
 
-  // Respetar el mismo orden configurado en la sección Profesores en todas las listas desplegables
-  const profList = profesores;
+  // Mostrar solo profesores Activos en orden alfabético
+  const profList = profesores.filter(p => p.status === "Activo");
 
   ["fn-prof", "fn-liq-prof"].forEach(id => {
     const el = document.getElementById(id);
@@ -3292,17 +3299,19 @@ function populateSelects() {
     }
   });
 
-  // Todas las listas desplegables de profesores usan exactamente el orden de `profesores` manejado desde la sección Profesores
+  // Todas las listas desplegables muestran solo profesores Activos en orden alfabético
+  const activeProfs = profesores.filter(p => p.status === "Activo");
+
   const pacProfEl = document.getElementById("pac-prof");
   if (pacProfEl) {
-    const curPacProf = pacProfEl.value || (profesores[0] ? profesores[0].name : "");
-    pacProfEl.innerHTML = profesores.map(p => `<option value="${p.name}" ${p.name===curPacProf?'selected':''}>${p.name}${p.noLiquida ? ' (No sumar)' : ''}</option>`).join("");
+    const curPacProf = activeProfs.some(p => p.name === pacProfEl.value) ? pacProfEl.value : (activeProfs[0] ? activeProfs[0].name : "");
+    pacProfEl.innerHTML = activeProfs.map(p => `<option value="${p.name}" ${p.name===curPacProf?'selected':''}>${p.name}${p.noLiquida ? ' (No sumar)' : ''}</option>`).join("");
   }
 
   const advProfEl = document.getElementById("adv-prof");
   if (advProfEl) {
-    const cur = advProfEl.value || (profesores[0] ? profesores[0].name : "");
-    advProfEl.innerHTML = profesores.map(p => `<option value="${p.name}" ${p.name===cur?'selected':''}>${p.name}</option>`).join("");
+    const cur = activeProfs.some(p => p.name === advProfEl.value) ? advProfEl.value : (activeProfs[0] ? activeProfs[0].name : "");
+    advProfEl.innerHTML = activeProfs.map(p => `<option value="${p.name}" ${p.name===cur?'selected':''}>${p.name}</option>`).join("");
   }
   const advActualEl = document.getElementById("adv-month-actual");
   const advTargetEl = document.getElementById("adv-month-target");
@@ -3315,20 +3324,20 @@ function populateSelects() {
 
   const profSel = document.getElementById("res-prof-select");
   if (profSel) {
-    const curProf = profSel.value || (profesores[0] ? profesores[0].name : "");
-    profSel.innerHTML = profesores.map(p => `<option value="${p.name}" ${p.name===curProf?'selected':''}>${p.name}${p.noLiquida ? ' (No sumar)' : ''}</option>`).join("");
+    const curProf = activeProfs.some(p => p.name === profSel.value) ? profSel.value : (activeProfs[0] ? activeProfs[0].name : "");
+    profSel.innerHTML = activeProfs.map(p => `<option value="${p.name}" ${p.name===curProf?'selected':''}>${p.name}${p.noLiquida ? ' (No sumar)' : ''}</option>`).join("");
   }
 
   const bulkProfEl = document.getElementById("bulk-prof");
   if (bulkProfEl) {
-    const curBulkProf = bulkProfEl.value || (profesores[0] ? profesores[0].name : "");
-    bulkProfEl.innerHTML = profesores.map(p => `<option value="${p.name}" ${p.name===curBulkProf?'selected':''}>${p.name}</option>`).join("");
+    const curBulkProf = activeProfs.some(p => p.name === bulkProfEl.value) ? bulkProfEl.value : (activeProfs[0] ? activeProfs[0].name : "");
+    bulkProfEl.innerHTML = activeProfs.map(p => `<option value="${p.name}" ${p.name===curBulkProf?'selected':''}>${p.name}</option>`).join("");
   }
 
   const quickVendEl = document.getElementById("quick-vend-existing");
   if (quickVendEl) {
-    const curQuickVend = quickVendEl.value || (profesores[0] ? profesores[0].name : "");
-    quickVendEl.innerHTML = profesores.map(p => `<option value="${p.name}" ${p.name===curQuickVend?'selected':''}>${p.name}</option>`).join("");
+    const curQuickVend = activeProfs.some(p => p.name === quickVendEl.value) ? quickVendEl.value : (activeProfs[0] ? activeProfs[0].name : "");
+    quickVendEl.innerHTML = activeProfs.map(p => `<option value="${p.name}" ${p.name===curQuickVend?'selected':''}>${p.name}</option>`).join("");
   }
 
   const bulkStartEl = document.getElementById("bulk-start");
@@ -4005,6 +4014,7 @@ function addQuickVendedor() {
     ensureVendedorMesEntry(currentMonthName, name);
   }
 
+  sortProfesoresAlphabetically();
   if (nameEl) nameEl.value = "";
   if (pctEl) pctEl.value = "";
   if (fijoEl) fijoEl.value = "";
@@ -4100,7 +4110,7 @@ function renderResumenMensual() {
   // Poblar selector rápido para pasar un profe existente a vendedor
   const existingSel = document.getElementById("quick-vend-existing");
   if (existingSel) {
-    const nonVend = profesores.filter(p => !p.isVendedor);
+    const nonVend = profesores.filter(p => p.status === "Activo" && !p.isVendedor);
     existingSel.innerHTML = nonVend.length > 0
       ? nonVend.map(p => `<option value="${p.name}">${p.name}</option>`).join("")
       : `<option value="">(Todos son vendedores)</option>`;
@@ -5107,20 +5117,8 @@ function renderProfes() {
            ${p.customRate > 0 ? `<span class="chip" style="background:#fef08a;color:#854d0e;font-size:0.74rem">Esp. ${formatMoney(p.customRate)}/h</span>` : `<span style="font-size:0.75rem;color:var(--muted)">Usa general</span>`}
          </div>`;
 
-    const orderSelectOpts = profesores.map((_, posIdx) =>
-      `<option value="${posIdx}" ${posIdx === idx ? 'selected' : ''}>#${posIdx + 1}</option>`
-    ).join("");
-
     return `<tr>
-      <td class="center" style="white-space:nowrap">
-        <div style="display:inline-flex;align-items:center;gap:4px">
-          <select title="Posición en las listas desplegables" style="min-height:34px;padding:3px 6px;font-weight:800;font-size:0.85rem;width:64px" onchange="setProfesorOrder(${idx}, parseInt(this.value, 10))">
-            ${orderSelectOpts}
-          </select>
-          <button class="btn btn-outline" title="Subir en la lista" style="padding:4px 8px;min-height:34px;font-size:0.85rem" ${idx === 0 ? 'disabled style="padding:4px 8px;min-height:34px;font-size:0.85rem;opacity:0.35;cursor:not-allowed"' : ''} onclick="moveProfesorOrder(${idx}, -1)">Subir</button>
-          <button class="btn btn-outline" title="Bajar en la lista" style="padding:4px 8px;min-height:34px;font-size:0.85rem" ${idx === profesores.length - 1 ? 'disabled style="padding:4px 8px;min-height:34px;font-size:0.85rem;opacity:0.35;cursor:not-allowed"' : ''} onclick="moveProfesorOrder(${idx}, 1)">Bajar</button>
-        </div>
-      </td>
+      <td class="center" style="font-weight:800;color:var(--muted)">#${idx + 1}</td>
       <td>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
           <strong>${p.name}</strong>
@@ -5156,29 +5154,10 @@ function renderProfes() {
 
   document.getElementById("profes-table").innerHTML = `
     <table>
-      <thead><tr><th class="center">Orden en Listas</th><th>Nombre</th><th>Color</th><th>Modalidad (Click para cambiar)</th><th>Categoría</th><th>Valor Hora Especial ($) / Config. Vendedor</th><th>¿Sumar a Liquidación?</th><th>Estado</th><th>Horas (${currentMonthName})</th><th>Liquidación (${currentMonthName})</th></tr></thead>
+      <thead><tr><th class="center">Orden (A–Z)</th><th>Nombre</th><th>Color</th><th>Modalidad (Click para cambiar)</th><th>Categoría</th><th>Valor Hora Especial ($) / Config. Vendedor</th><th>¿Sumar a Liquidación?</th><th>Estado</th><th>Horas (${currentMonthName})</th><th>Liquidación (${currentMonthName})</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
   `;
-}
-
-function moveProfesorOrder(idx, delta) {
-  const newIdx = idx + delta;
-  if (newIdx < 0 || newIdx >= profesores.length) return;
-  const item = profesores.splice(idx, 1)[0];
-  profesores.splice(newIdx, 0, item);
-  saveState();
-  populateSelects();
-  refreshAll();
-}
-
-function setProfesorOrder(fromIdx, toIdx) {
-  if (isNaN(toIdx) || toIdx < 0 || toIdx >= profesores.length || fromIdx === toIdx) return;
-  const item = profesores.splice(fromIdx, 1)[0];
-  profesores.splice(toIdx, 0, item);
-  saveState();
-  populateSelects();
-  refreshAll();
 }
 
 function toggleProfCategory(idx) {
@@ -5207,6 +5186,7 @@ function renameProfesor(idx) {
   }
 
   profesores[idx].name = newName;
+  sortProfesoresAlphabetically();
 
   MONTHS.forEach(m => {
     UNITS.forEach(u => {
@@ -5273,6 +5253,7 @@ function addNewProfesor() {
     bg: colorInput.value,
     fg: "#0a0a0a"
   });
+  sortProfesoresAlphabetically();
   if (isVend) {
     ensureVendedorMesEntry(currentMonthName, name);
   }
