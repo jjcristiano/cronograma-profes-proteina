@@ -2491,20 +2491,65 @@ async function captureElementAsImage(elementId, baseFilename, format = "png") {
     return;
   }
   try {
+    const DESKTOP_WIDTH = 1366;
     const canvas = await html2canvas(el, {
       scale: 2,
       backgroundColor: "#ffffff",
       useCORS: true,
       logging: false,
-      ignoreElements: (node) => node.classList && node.classList.contains("no-print")
+      windowWidth: DESKTOP_WIDTH,
+      ignoreElements: (node) => node.classList && node.classList.contains("no-print"),
+      onclone: (clonedDoc) => {
+        const style = clonedDoc.createElement("style");
+        style.textContent = `
+          body { width: ${DESKTOP_WIDTH}px !important; min-width: ${DESKTOP_WIDTH}px !important; overflow: visible !important; }
+          main { max-width: ${DESKTOP_WIDTH}px !important; width: ${DESKTOP_WIDTH}px !important; padding: 18px !important; margin: 0 !important; }
+          .no-print { display: none !important; }
+          .desktop-only-table { display: block !important; }
+          .mobile-card-list { display: none !important; }
+          .table-wrap { overflow: visible !important; }
+          .sticky-col { position: static !important; }
+          .capture-box { width: 100% !important; }
+          #${elementId} {
+            width: max-content !important;
+            min-width: 1280px !important;
+            max-width: none !important;
+            overflow: visible !important;
+            background: #ffffff !important;
+          }
+          #${elementId} .kpi-grid {
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) !important;
+          }
+        `;
+        clonedDoc.head.appendChild(style);
+      }
     });
+
     const mime = format === "jpg" ? "image/jpeg" : "image/png";
     const ext = format === "jpg" ? "jpg" : "png";
-    const dataUrl = canvas.toDataURL(mime, 0.95);
-    const link = document.createElement("a");
-    link.download = `${baseFilename.replace(/\s+/g, "_")}.${ext}`;
-    link.href = dataUrl;
-    link.click();
+    const filename = `${baseFilename.replace(/\s+/g, "_")}.${ext}`;
+
+    if (canvas.toBlob) {
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.download = filename;
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      }, mime, 0.95);
+    } else {
+      const dataUrl = canvas.toDataURL(mime, 0.95);
+      const link = document.createElement("a");
+      link.download = filename;
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
   } catch (err) {
     console.error("Error al generar captura:", err);
     alert("No se pudo generar la imagen.");
