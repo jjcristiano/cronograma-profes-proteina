@@ -1035,6 +1035,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             Captura
           </button>
+          <button class="btn btn-camera" onclick="copyElementAsImage('schedule-capture-area', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar Captura
+          </button>
           <button class="btn btn-excel" onclick="exportAllUnitsToExcel()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Excel
@@ -1151,6 +1155,10 @@
           <button class="btn btn-camera" onclick="captureElementAsImage('general-liq-capture-area', 'Liquidacion_' + currentMonthName)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             Captura
+          </button>
+          <button class="btn btn-camera" onclick="copyElementAsImage('general-liq-capture-area', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar Captura
           </button>
           <button class="btn btn-excel" onclick="exportAllUnitsToExcel()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1269,6 +1277,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             Captura PNG
           </button>
+          <button class="btn btn-camera" onclick="copyElementAsImage('individual-capture-area', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar Captura
+          </button>
         </div>
       </div>
 
@@ -1310,6 +1322,10 @@
           <button class="btn btn-camera" onclick="captureElementAsImage('pac-capture-area', 'Pagos_A_Cuenta_' + currentMonthName)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             Captura
+          </button>
+          <button class="btn btn-camera" onclick="copyElementAsImage('pac-capture-area', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar Captura
           </button>
         </div>
       </div>
@@ -2483,47 +2499,52 @@ function renderPagosACuenta() {
 // ============================================================================
 // CAPTURA DE PANTALLA (PARA ENVIAR POR WHATSAPP AL PROFESOR)
 // ============================================================================
-async function captureElementAsImage(elementId, baseFilename, format = "png") {
+async function renderElementToCanvas(elementId) {
   const el = document.getElementById(elementId);
-  if (!el) return;
+  if (!el) throw new Error("Elemento no encontrado");
   if (typeof html2canvas === "undefined") {
     alert("Cargando herramienta de captura, intente nuevamente en un segundo.");
-    return;
+    return null;
   }
+  const DESKTOP_WIDTH = 1366;
+  return await html2canvas(el, {
+    scale: 2,
+    backgroundColor: "#ffffff",
+    useCORS: true,
+    logging: false,
+    windowWidth: DESKTOP_WIDTH,
+    ignoreElements: (node) => node.classList && node.classList.contains("no-print"),
+    onclone: (clonedDoc) => {
+      const style = clonedDoc.createElement("style");
+      style.textContent = `
+        body { width: ${DESKTOP_WIDTH}px !important; min-width: ${DESKTOP_WIDTH}px !important; overflow: visible !important; }
+        main { max-width: ${DESKTOP_WIDTH}px !important; width: ${DESKTOP_WIDTH}px !important; padding: 18px !important; margin: 0 !important; }
+        .no-print { display: none !important; }
+        .desktop-only-table { display: block !important; }
+        .mobile-card-list { display: none !important; }
+        .table-wrap { overflow: visible !important; }
+        .sticky-col { position: static !important; }
+        .capture-box { width: 100% !important; }
+        #${elementId} {
+          width: max-content !important;
+          min-width: 1280px !important;
+          max-width: none !important;
+          overflow: visible !important;
+          background: #ffffff !important;
+        }
+        #${elementId} .kpi-grid {
+          grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) !important;
+        }
+      `;
+      clonedDoc.head.appendChild(style);
+    }
+  });
+}
+
+async function captureElementAsImage(elementId, baseFilename, format = "png") {
   try {
-    const DESKTOP_WIDTH = 1366;
-    const canvas = await html2canvas(el, {
-      scale: 2,
-      backgroundColor: "#ffffff",
-      useCORS: true,
-      logging: false,
-      windowWidth: DESKTOP_WIDTH,
-      ignoreElements: (node) => node.classList && node.classList.contains("no-print"),
-      onclone: (clonedDoc) => {
-        const style = clonedDoc.createElement("style");
-        style.textContent = `
-          body { width: ${DESKTOP_WIDTH}px !important; min-width: ${DESKTOP_WIDTH}px !important; overflow: visible !important; }
-          main { max-width: ${DESKTOP_WIDTH}px !important; width: ${DESKTOP_WIDTH}px !important; padding: 18px !important; margin: 0 !important; }
-          .no-print { display: none !important; }
-          .desktop-only-table { display: block !important; }
-          .mobile-card-list { display: none !important; }
-          .table-wrap { overflow: visible !important; }
-          .sticky-col { position: static !important; }
-          .capture-box { width: 100% !important; }
-          #${elementId} {
-            width: max-content !important;
-            min-width: 1280px !important;
-            max-width: none !important;
-            overflow: visible !important;
-            background: #ffffff !important;
-          }
-          #${elementId} .kpi-grid {
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) !important;
-          }
-        `;
-        clonedDoc.head.appendChild(style);
-      }
-    });
+    const canvas = await renderElementToCanvas(elementId);
+    if (!canvas) return;
 
     const mime = format === "jpg" ? "image/jpeg" : "image/png";
     const ext = format === "jpg" ? "jpg" : "png";
@@ -2553,6 +2574,59 @@ async function captureElementAsImage(elementId, baseFilename, format = "png") {
   } catch (err) {
     console.error("Error al generar captura:", err);
     alert("No se pudo generar la imagen.");
+  }
+}
+
+async function copyElementAsImage(elementId, btnEl) {
+  if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
+    alert("Tu navegador no permite copiar imágenes al portapapeles. Usá el botón Captura para descargarla.");
+    return;
+  }
+  const origHTML = btnEl ? btnEl.innerHTML : "";
+  const origBg = btnEl ? btnEl.style.background : "";
+  const origBorder = btnEl ? btnEl.style.borderColor : "";
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = "Copiando...";
+  }
+  try {
+    const blobPromise = renderElementToCanvas(elementId).then((canvas) => {
+      if (!canvas) throw new Error("Canvas no disponible");
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error("No se pudo convertir la captura"));
+        }, "image/png", 0.95);
+      });
+    });
+
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blobPromise })]);
+    } catch (firstErr) {
+      const blob = await blobPromise;
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+    }
+
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.style.background = "var(--emerald)";
+      btnEl.style.borderColor = "var(--emerald-text)";
+      btnEl.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Copiada!`;
+      setTimeout(() => {
+        btnEl.innerHTML = origHTML;
+        btnEl.style.background = origBg;
+        btnEl.style.borderColor = origBorder;
+      }, 2200);
+    }
+  } catch (err) {
+    console.error("Error al copiar captura:", err);
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = origHTML;
+      btnEl.style.background = origBg;
+      btnEl.style.borderColor = origBorder;
+    }
+    alert("No se pudo copiar la captura al portapapeles. Usá el botón Captura para descargarla.");
   }
 }
 
